@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,17 +38,17 @@
 
 <!-- Settings panel -->
 <div id="settings-panel">
-  <div class="sp-title">SETTINGS</div>
+  <div class="sp-title">設定</div>
   <!-- Audio section -->
   <div class="sp-section">
-    <div class="sp-header">AUDIO</div>
+    <div class="sp-header">音声設定</div>
     <div class="sp-row">
-      <span class="sp-label">Music</span>
-      <button id="bmute" class="sp-toggle" onclick="toggleMusic()" title="Music on/off"></button>
+      <span class="sp-label">BGM</span>
+      <button id="bmute" class="sp-toggle" onclick="toggleMusic()" title="BGMのオン／オフ"></button>
     </div>
     <div class="sp-vol">
       <div class="sp-vol-row">
-        <span class="sp-label">Volume</span>
+        <span class="sp-label">音量</span>
         <span id="vol-label" class="sp-vol-label">30%</span>
       </div>
       <input id="vol-slider" class="sp-slider" type="range" min="0" max="100" value="30" oninput="setVolume(this.value)">
@@ -57,12 +57,12 @@
   <!-- Voice section -->
   <div class="sp-section">
     <div class="sp-row">
-      <span class="sp-label">Voice</span>
-      <button id="bfx" class="sp-toggle" onclick="toggleFx()" title="Voice on/off"></button>
+      <span class="sp-label">ボイス</span>
+      <button id="bfx" class="sp-toggle" onclick="toggleFx()" title="ボイスのオン／オフ"></button>
     </div>
     <div class="sp-vol">
       <div class="sp-vol-row">
-        <span class="sp-label">Volume</span>
+        <span class="sp-label">音量</span>
         <span id="fx-vol-label" class="sp-vol-label">35%</span>
       </div>
       <input id="fx-vol-slider" class="sp-slider" type="range" min="0" max="100" value="35" oninput="setFxVolume(this.value)">
@@ -71,12 +71,12 @@
   <!-- FX section -->
   <div class="sp-section">
     <div class="sp-row">
-      <span class="sp-label">FX</span>
-      <button id="bdiscard-sfx" class="sp-toggle" onclick="toggleDiscardSfx()" title="FX on/off"></button>
+      <span class="sp-label">効果音</span>
+      <button id="bdiscard-sfx" class="sp-toggle" onclick="toggleDiscardSfx()" title="効果音のオン／オフ"></button>
     </div>
     <div class="sp-vol">
       <div class="sp-vol-row">
-        <span class="sp-label">Volume</span>
+        <span class="sp-label">音量</span>
         <span id="discard-vol-label" class="sp-vol-label">35%</span>
       </div>
       <input id="discard-vol-slider" class="sp-slider" type="range" min="0" max="100" value="35" oninput="setDiscardVolume(this.value)">
@@ -145,10 +145,10 @@
     <div class="st-sub"><span>Janshin</span><i aria-hidden="true"></i></div>
     <!-- 開始 keeps the old START button's id, so enterLobby() is still
          wired to it (script.js: $('bstart').onclick). -->
-    <nav class="st-menu" aria-label="Start menu">
-      <button id="bstart" class="st-mi st-default"><b>開始</b><small>Start</small></button>
-      <button class="st-mi" onclick="toggleAbout()"><b>情報</b><small>About</small></button>
-      <button class="st-mi" onclick="toggleSettings()"><b>設定</b><small>Settings</small></button>
+    <nav class="st-menu" aria-label="スタートメニュー">
+      <button id="bstart" class="st-mi st-default"><b>開始</b><small>開始</small></button>
+      <button class="st-mi" onclick="toggleAbout()"><b>情報</b><small>このゲームについて</small></button>
+      <button class="st-mi" onclick="toggleSettings()"><b>設定</b><small>設定</small></button>
     </nav>
   </div>
   <!-- #start-version: the version + a "What's new" link (initReleaseNotes). -->
@@ -162,23 +162,23 @@
   
   <div class="about-title">雀心 — Janshin <span class="about-version" id="about-version"></span></div>
   <div class="about-body">
-    <p>雀心 - Janshin is a riichi mahjong web game built for quick, casual matches against AI and real opponents.</p>
-    <p>Designed and developed independently, blending traditional Japanese mahjong rules with a modern browser-based interface.</p>
+    <p>雀心は、AIや他のプレイヤーとの対局をブラウザーで気軽に楽しめるリーチ麻雀ゲームです。</p>
+    <p>日本の麻雀ルールを採用した、個人開発のブラウザーゲームです。</p>
     <div class="about-section">
-      <div class="about-section-title">Janshin Team</div>
+      <div class="about-section-title">雀心チーム</div>
       <p>Teruki Sato</p>
     </div>
     <div class="about-section">
-      <div class="about-section-title">Special Thanks</div>
+      <div class="about-section-title">協力者</div>
       <p>Natsu "Daijoubu Ma" Hashimoto - Tester/Voice Actor</p>
     </div>
     <div class="about-section">
-      <div class="about-section-title">Contact</div>
-      <p><a href="#" onclick="toggleAbout();toggleFeedbackModal();return false;">Report a bug or contact the developer</a></p>
+      <div class="about-section-title">お問い合わせ</div>
+      <p><a href="#" onclick="toggleAbout();toggleFeedbackModal();return false;">不具合報告・開発者へのお問い合わせ</a></p>
     </div>
     <div class="about-section">
-      <div class="about-section-title">Legal</div>
-      <p><a href="#" onclick="toggleTermsModal();return false;">Terms of Service</a> · <a href="#" onclick="togglePrivacyModal();return false;">Privacy Policy</a></p>
+      <div class="about-section-title">利用規約・プライバシー</div>
+      <p><a href="#" onclick="toggleTermsModal();return false;">利用規約</a> · <a href="#" onclick="togglePrivacyModal();return false;">プライバシーポリシー</a></p>
     </div>
   </div>
 </div>
@@ -188,8 +188,8 @@
      "What's new" link and the update row in Notifications. -->
 <div id="whatsnew-backdrop" class="about-backdrop" onclick="toggleWhatsNew()"></div>
 <div id="whatsnew-modal" class="about-modal" role="dialog" aria-modal="true" aria-labelledby="whatsnew-title">
-  <button class="about-close" onclick="toggleWhatsNew()" aria-label="Close">✕</button>
-  <div class="about-title" id="whatsnew-title">What's New</div>
+  <button class="about-close" onclick="toggleWhatsNew()" aria-label="閉じる">✕</button>
+  <div class="about-title" id="whatsnew-title">更新情報</div>
   <div class="about-body" id="whatsnew-body"></div>
 </div>
 
@@ -201,11 +201,11 @@
 <div id="gamemusic-modal" class="about-modal">
   <button class="about-back" onclick="backToPersonalisation()">←</button>
   <button class="about-close" onclick="toggleGameMusicModal()">✕</button>
-  <div class="about-title">Game Music</div>
+  <div class="about-title">対局BGM</div>
   <div class="about-body">
     <div class="sp-row">
-      <span class="sp-label">Shuffle</span>
-      <button id="bgame-music-shuffle" class="sp-toggle off" onclick="toggleGameMusicShuffle()" title="Shuffle on/off"></button>
+      <span class="sp-label">シャッフル</span>
+      <button id="bgame-music-shuffle" class="sp-toggle off" onclick="toggleGameMusicShuffle()" title="シャッフルのオン／オフ"></button>
     </div>
     <div id="game-music-list" class="sp-theme-list"></div>
   </div>
@@ -216,27 +216,27 @@
 <div id="rules-backdrop" class="about-backdrop" onclick="toggleRulesModal()"></div>
 <div id="rules-modal" class="about-modal">
   <button class="about-close" onclick="toggleRulesModal()">✕</button>
-  <div class="about-title">Match Settings</div>
+  <div class="about-title">対局設定</div>
   <div class="about-body">
     <div class="ig">
       <div class="mode-row">
-        <button class="mode-btn active" id="btn-tonpuu" onclick="setMode('tonpuu')">東風戦<br><span class="mode-sub" id="tonpuu-sub">TONPUU · 4 rounds</span></button>
-        <button class="mode-btn" id="btn-hanchan" onclick="setMode('hanchan')">半荘戦<br><span class="mode-sub" id="hanchan-sub">HANCHAN · 8 rounds</span></button>
+        <button class="mode-btn active" id="btn-tonpuu" onclick="setMode('tonpuu')">東風戦<br><span class="mode-sub" id="tonpuu-sub">東風戦・4局</span></button>
+        <button class="mode-btn" id="btn-hanchan" onclick="setMode('hanchan')">半荘戦<br><span class="mode-sub" id="hanchan-sub">半荘戦・8局</span></button>
       </div>
     </div>
     <div class="ig">
       <div class="mode-row">
-        <button class="mode-btn active" id="btn-yonma" onclick="setVariant('yonma')">四人麻雀<br><span class="mode-sub">YONMA · 4 players</span></button>
-        <button class="mode-btn" id="btn-sanma" onclick="setVariant('sanma')">三人麻雀<br><span class="mode-sub">SANMA · 3 players</span></button>
+        <button class="mode-btn active" id="btn-yonma" onclick="setVariant('yonma')">四人麻雀<br><span class="mode-sub">四人麻雀・4人</span></button>
+        <button class="mode-btn" id="btn-sanma" onclick="setVariant('sanma')">三人麻雀<br><span class="mode-sub">三人麻雀・3人</span></button>
       </div>
     </div>
     <div class="about-section">
-      <div class="about-section-title">Rules</div>
-      <div class="sp-row"><span class="sp-label">Aka Dora</span><button class="sp-toggle" id="btn-rule-akaDora" onclick="toggleRule('akaDora')" title="Aka Dora on/off"></button></div>
-      <div class="sp-row"><span class="sp-label">Kuitan (Open Tanyao)</span><button class="sp-toggle" id="btn-rule-kuitanAri" onclick="toggleRule('kuitanAri')" title="Kuitan on/off"></button></div>
-      <div class="sp-row"><span class="sp-label">Double Ron</span><button class="sp-toggle" id="btn-rule-doubleRon" onclick="toggleRule('doubleRon')" title="Double Ron on/off"></button></div>
-      <div class="sp-row"><span class="sp-label">Nagashi Mangan</span><button class="sp-toggle" id="btn-rule-nagashiMangan" onclick="toggleRule('nagashiMangan')" title="Nagashi Mangan on/off"></button></div>
-      <div class="sp-row"><span class="sp-label">Chonbo (False Declaration Penalty)</span><button class="sp-toggle off" id="btn-rule-chonbo" onclick="toggleRule('chonbo')" title="Chonbo on/off"></button></div>
+      <div class="about-section-title">ルール</div>
+      <div class="sp-row"><span class="sp-label">赤ドラ</span><button class="sp-toggle" id="btn-rule-akaDora" onclick="toggleRule('akaDora')" title="赤ドラのオン／オフ"></button></div>
+      <div class="sp-row"><span class="sp-label">喰いタン</span><button class="sp-toggle" id="btn-rule-kuitanAri" onclick="toggleRule('kuitanAri')" title="喰いタンのオン／オフ"></button></div>
+      <div class="sp-row"><span class="sp-label">ダブロン</span><button class="sp-toggle" id="btn-rule-doubleRon" onclick="toggleRule('doubleRon')" title="ダブロンのオン／オフ"></button></div>
+      <div class="sp-row"><span class="sp-label">流し満貫</span><button class="sp-toggle" id="btn-rule-nagashiMangan" onclick="toggleRule('nagashiMangan')" title="流し満貫のオン／オフ"></button></div>
+      <div class="sp-row"><span class="sp-label">チョンボ（誤申告の罰則）</span><button class="sp-toggle off" id="btn-rule-chonbo" onclick="toggleRule('chonbo')" title="チョンボのオン／オフ"></button></div>
     </div>
     <!-- Only shown when this modal was opened via Room List's "+ Create
          Room" (see openCreateRoomRules/confirmCreateRoom in script.js) —
@@ -252,10 +252,10 @@
          creates the room (see the 'joined' handler in onMsg), since there's
          no room to invite anyone into before that. -->
     <div class="about-section" id="rules-invite-section" style="display:none;">
-      <a href="#" class="invite-link" onclick="openInviteModal('create');return false;">Invite Players</a>
+      <a href="#" class="invite-link" onclick="openInviteModal('create');return false;">プレイヤーを招待</a>
       <div id="rules-invited-list" class="invite-chip-list"></div>
     </div>
-    <button class="bp" data-kj="卓" id="rules-modal-create-btn" style="display:none;" onclick="confirmCreateRoom()">+ Create Room</button>
+    <button class="bp" data-kj="卓" id="rules-modal-create-btn" style="display:none;" onclick="confirmCreateRoom()">＋ ルームを作成</button>
   </div>
 </div>
 
@@ -263,7 +263,7 @@
 <div id="rankings-backdrop" class="about-backdrop" onclick="toggleRankings()"></div>
 <div id="rankings-modal" class="about-modal">
   <button class="about-close" onclick="toggleRankings()">✕</button>
-  <div class="about-title">Rankings</div>
+  <div class="about-title">ランキング</div>
   <div class="about-body">
     <!-- All Time vs. this calendar week/month (see setLeaderboardPeriod in
          script.js) — All Time queries get_leaderboard (lifetime totals,
@@ -279,16 +279,16 @@
          #rank-sort-tabs' icon-only tabs, which have no room for a label
          and lean on their title tooltip instead). -->
     <div class="rank-period-tabs" id="rank-period-tabs">
-      <button class="rank-period-tab active" id="btn-rank-period-all" onclick="setLeaderboardPeriod('all')">All Time</button>
-      <button class="rank-period-tab" id="btn-rank-period-week" onclick="setLeaderboardPeriod('week')">This Week</button>
-      <button class="rank-period-tab" id="btn-rank-period-month" onclick="setLeaderboardPeriod('month')">This Month</button>
+      <button class="rank-period-tab active" id="btn-rank-period-all" onclick="setLeaderboardPeriod('all')">全期間</button>
+      <button class="rank-period-tab" id="btn-rank-period-week" onclick="setLeaderboardPeriod('week')">今週</button>
+      <button class="rank-period-tab" id="btn-rank-period-month" onclick="setLeaderboardPeriod('month')">今月</button>
     </div>
     <!-- Sanma/yonma are scored on different scales (see stats.js), so the
          leaderboard is per-variant too — this toggle picks which board
          get_leaderboard fetches (see toggleLeaderboardVariant). -->
     <div class="mode-row" style="margin-bottom:14px;">
-      <button class="mode-btn active" id="btn-rank-sanma" onclick="toggleLeaderboardVariant('sanma')">三人麻雀<br><span class="mode-sub">SANMA</span></button>
-      <button class="mode-btn" id="btn-rank-yonma" onclick="toggleLeaderboardVariant('yonma')">四人麻雀<br><span class="mode-sub">YONMA</span></button>
+      <button class="mode-btn active" id="btn-rank-sanma" onclick="toggleLeaderboardVariant('sanma')">三人麻雀<br><span class="mode-sub">三人麻雀</span></button>
+      <button class="mode-btn" id="btn-rank-yonma" onclick="toggleLeaderboardVariant('yonma')">四人麻雀<br><span class="mode-sub">四人麻雀</span></button>
     </div>
     <!-- Which stat the board is ranked by (see setLeaderboardSort/
          renderLeaderboard in script.js) — separate from the yonma/sanma
@@ -301,29 +301,29 @@
          stats (hora/tsumo/huro/riichi/bankruptcy %) still live in the My
          Stats panel only, not here. -->
     <div class="rank-sort-tabs" id="rank-sort-tabs">
-      <button class="rank-sort-tab active" data-sort="totalFinalScore" onclick="setLeaderboardSort('totalFinalScore')" title="Points">
+      <button class="rank-sort-tab active" data-sort="totalFinalScore" onclick="setLeaderboardSort('totalFinalScore')" title="点数">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="gamesWon" onclick="setLeaderboardSort('gamesWon')" title="Wins">
+      <button class="rank-sort-tab" data-sort="gamesWon" onclick="setLeaderboardSort('gamesWon')" title="トップ回数">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="avgPlacement" onclick="setLeaderboardSort('avgPlacement')" title="Average Placement">
+      <button class="rank-sort-tab" data-sort="avgPlacement" onclick="setLeaderboardSort('avgPlacement')" title="平均順位">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="6" height="9"></rect><rect x="9" y="7" width="6" height="14"></rect><rect x="15" y="15" width="6" height="6"></rect></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="bestScore" onclick="setLeaderboardSort('bestScore')" title="Best Hand">
+      <button class="rank-sort-tab" data-sort="bestScore" onclick="setLeaderboardSort('bestScore')" title="最高打点">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="bestHan" onclick="setLeaderboardSort('bestHan')" title="Highest Han">
+      <button class="rank-sort-tab" data-sort="bestHan" onclick="setLeaderboardSort('bestHan')" title="最高翻数">
         <!-- Lightning bolt — "han" is a point MULTIPLIER, so a single big
              hit/power-surge icon fits better than a flame here, which is
              used below instead for the actual win-streak tab now that one
              exists — a flame reads as "hot streak", not "big single hit". -->
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="bestWinStreak" onclick="setLeaderboardSort('bestWinStreak')" title="Win Streak">
+      <button class="rank-sort-tab" data-sort="bestWinStreak" onclick="setLeaderboardSort('bestWinStreak')" title="連勝">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="handsWon" onclick="setLeaderboardSort('handsWon')" title="Hands Won">
+      <button class="rank-sort-tab" data-sort="handsWon" onclick="setLeaderboardSort('handsWon')" title="和了回数">
         <!-- A tile (rounded rect + pip), not a generic checkmark — this
              stat is specifically about mahjong HANDS won (any hand, any
              game), and a checkmark read as "completed/verified" in
@@ -331,10 +331,10 @@
              confuse with Wins' trophy (whole MATCH wins) right next to it. -->
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="yakumanCount" onclick="setLeaderboardSort('yakumanCount')" title="Yakuman Count">
+      <button class="rank-sort-tab" data-sort="yakumanCount" onclick="setLeaderboardSort('yakumanCount')" title="役満回数">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"></path><path d="M5 20h14"></path></svg>
       </button>
-      <button class="rank-sort-tab" data-sort="dealInRate" onclick="setLeaderboardSort('dealInRate')" title="Deal-In Rate">
+      <button class="rank-sort-tab" data-sort="dealInRate" onclick="setLeaderboardSort('dealInRate')" title="放銃率">
         <!-- A tile with an outward arrow — dealing in is discarding the
              tile that feeds someone else's win, so a tile (matching Hands
              Won's icon language) with an exit arrow reads as "given away"
@@ -348,8 +348,8 @@
          persistent, always-visible indicator of what's actually being
          ranked. Kept in sync by setLeaderboardSort/toggleRankings in
          script.js. -->
-    <div class="rank-sort-header" id="rank-sort-header">Points</div>
-    <div id="rankings-body">Loading…</div>
+    <div class="rank-sort-header" id="rank-sort-header">点数</div>
+    <div id="rankings-body">読み込み中…</div>
   </div>
 </div>
 
@@ -364,7 +364,7 @@
 <div id="player-card-backdrop" class="about-backdrop" onclick="closePlayerCard()"></div>
 <div id="player-card-modal" class="about-modal">
   <button class="about-close" onclick="closePlayerCard()">✕</button>
-  <div class="about-body" id="player-card-body">Loading…</div>
+  <div class="about-body" id="player-card-body">読み込み中…</div>
 </div>
 
 <!-- Yaku Reference — static list of every yaku the scorer recognizes (see
@@ -374,7 +374,7 @@
 <div id="yakuref-backdrop" class="about-backdrop" onclick="toggleYakuRef()"></div>
 <div id="yakuref-modal" class="about-modal">
   <button class="about-close" onclick="toggleYakuRef()">✕</button>
-  <div class="about-title">Yaku Reference</div>
+  <div class="about-title">役一覧</div>
   <div class="about-body" id="yakuref-body"></div>
 </div>
 
@@ -388,8 +388,8 @@
 <div id="advice-backdrop" class="advice-backdrop-clear" onclick="toggleAdvice()"></div>
 <div id="advice-modal" class="advice-panel">
   <button class="about-close" onclick="toggleAdvice()">✕</button>
-  <div class="about-title">Hand Advice</div>
-  <div class="about-body" id="advice-body">Loading…</div>
+  <div class="about-title">手牌アドバイス</div>
+  <div class="about-body" id="advice-body">読み込み中…</div>
 </div>
 
 <!-- Jargon glossary popup — a small "glass" definition card opened by
@@ -405,7 +405,7 @@
 <div class="jargon-popup" id="jargon-popup" style="display:none;">
   <div class="jargon-popup-head">
     <span id="jargon-popup-term"></span><span id="jargon-popup-jp" class="yj"></span>
-    <button class="jargon-popup-close" onclick="closeJargonPopup()" title="Close">✕</button>
+    <button class="jargon-popup-close" onclick="closeJargonPopup()" title="閉じる">✕</button>
   </div>
   <div class="jargon-popup-desc" id="jargon-popup-desc"></div>
 </div>
@@ -436,8 +436,8 @@
        tapping a mode button doesn't close the overlay via the backdrop's
        own onclick. -->
   <div class="magnify-mode-toggle" onclick="event.stopPropagation()">
-    <button class="magnify-mode-btn active" id="magnify-mode-1" onclick="setMagnifyRows(1)" title="One row">壱</button>
-    <button class="magnify-mode-btn" id="magnify-mode-2" onclick="setMagnifyRows(2)" title="Two rows">弐</button>
+    <button class="magnify-mode-btn active" id="magnify-mode-1" onclick="setMagnifyRows(1)" title="1列">壱</button>
+    <button class="magnify-mode-btn" id="magnify-mode-2" onclick="setMagnifyRows(2)" title="2列">弐</button>
   </div>
 </div>
 
@@ -452,10 +452,10 @@
 <div id="roomlist-backdrop" class="about-backdrop" onclick="toggleRoomList()"></div>
 <div id="roomlist-modal" class="about-modal">
   <button class="about-close" onclick="toggleRoomList()">✕</button>
-  <div class="about-title">Room List</div>
+  <div class="about-title">ルーム一覧</div>
   <div class="about-body">
-    <button class="bp" data-kj="卓" onclick="openCreateRoomRules()">+ Create Room</button>
-    <div id="roomlist-body">Loading…</div>
+    <button class="bp" data-kj="卓" onclick="openCreateRoomRules()">＋ ルームを作成</button>
+    <div id="roomlist-body">読み込み中…</div>
   </div>
 </div>
 
@@ -480,21 +480,21 @@
        separate hub links below, clicking the thing itself IS the entry
        point now. -->
   <div class="about-title up-nameplate">
-    <span class="pnp-icon up-icon-btn" id="up-icon" onclick="leafOpenedFrom='userprofile';toggleUserProfile();togglePlayerIconModal();" title="Change Player Icon"></span>
+    <span class="pnp-icon up-icon-btn" id="up-icon" onclick="leafOpenedFrom='userprofile';toggleUserProfile();togglePlayerIconModal();" title="アイコンを変更"></span>
     <span class="pnp-info">
       <span class="pnp-name" id="up-name"></span>
-      <span class="pnp-title up-title-btn" id="up-title" onclick="leafOpenedFrom='userprofile';toggleUserProfile();toggleTitleModal();" title="Change Title"></span>
+      <span class="pnp-title up-title-btn" id="up-title" onclick="leafOpenedFrom='userprofile';toggleUserProfile();toggleTitleModal();" title="称号を変更"></span>
     </span>
   </div>
   <div class="about-body">
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleFriendsModal();return false;">Friends</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleNotificationsModal();return false;">Notifications<span class="hub-badge" id="notif-hub-badge"></span></a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();togglePersonalisationModal();return false;">Personalisation</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleUserStatsModal();return false;">My Stats</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();togglePlayHistoryModal();return false;">Play History</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleAchievementsModal();return false;">Achievements</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleChangeUsernameModal();return false;">Change Username</a>
-    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleChangeCodeModal();return false;">Change Key</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleFriendsModal();return false;">フレンド</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleNotificationsModal();return false;">通知<span class="hub-badge" id="notif-hub-badge"></span></a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();togglePersonalisationModal();return false;">カスタマイズ</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleUserStatsModal();return false;">戦績</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();togglePlayHistoryModal();return false;">対局履歴</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleAchievementsModal();return false;">実績</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleChangeUsernameModal();return false;">ユーザー名を変更</a>
+    <a href="#" class="hub-link" onclick="toggleUserProfile();toggleChangeCodeModal();return false;">キー変更</a>
   </div>
 </div>
 
@@ -511,14 +511,14 @@
 <div id="personalisation-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="togglePersonalisationModal()">✕</button>
-  <div class="about-title">Personalisation</div>
+  <div class="about-title">カスタマイズ</div>
   <div class="about-body">
-    <a href="#" class="hub-link" onclick="leafOpenedFrom='personalisation';togglePersonalisationModal();togglePlayerIconModal();return false;">Player Icon</a>
-    <a href="#" class="hub-link" onclick="leafOpenedFrom='personalisation';togglePersonalisationModal();toggleTitleModal();return false;">Title</a>
-    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleVoiceThemeModal();return false;">Voice Theme</a>
-    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleNameplateModal();return false;">Nameplate</a>
-    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleCallStyleModal();return false;">Call Style</a>
-    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleGameMusicModal();return false;">Game Music</a>
+    <a href="#" class="hub-link" onclick="leafOpenedFrom='personalisation';togglePersonalisationModal();togglePlayerIconModal();return false;">プレイヤーアイコン</a>
+    <a href="#" class="hub-link" onclick="leafOpenedFrom='personalisation';togglePersonalisationModal();toggleTitleModal();return false;">称号</a>
+    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleVoiceThemeModal();return false;">ボイステーマ</a>
+    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleNameplateModal();return false;">ネームプレート</a>
+    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleCallStyleModal();return false;">鳴き演出</a>
+    <a href="#" class="hub-link" onclick="togglePersonalisationModal();toggleGameMusicModal();return false;">対局BGM</a>
   </div>
 </div>
 
@@ -532,7 +532,7 @@
 <div id="playericon-modal" class="about-modal">
   <button class="about-back" onclick="backFromIconOrTitle()">←</button>
   <button class="about-close" onclick="togglePlayerIconModal()">✕</button>
-  <div class="about-title">Player Icon</div>
+  <div class="about-title">プレイヤーアイコン</div>
   <div class="about-body">
     <div id="player-icon-list" class="icon-grid"></div>
   </div>
@@ -547,7 +547,7 @@
 <div id="title-modal" class="about-modal">
   <button class="about-back" onclick="backFromIconOrTitle()">←</button>
   <button class="about-close" onclick="toggleTitleModal()">✕</button>
-  <div class="about-title">Title</div>
+  <div class="about-title">称号</div>
   <div class="about-body">
     <div id="title-list" class="sp-theme-list"></div>
   </div>
@@ -562,7 +562,7 @@
 <div id="voicetheme-modal" class="about-modal">
   <button class="about-back" onclick="backToPersonalisation()">←</button>
   <button class="about-close" onclick="toggleVoiceThemeModal()">✕</button>
-  <div class="about-title">Voice Theme</div>
+  <div class="about-title">ボイステーマ</div>
   <div class="about-body">
     <div id="voice-theme-list" class="sp-theme-list"></div>
   </div>
@@ -576,7 +576,7 @@
 <div id="nameplate-modal" class="about-modal">
   <button class="about-back" onclick="backToPersonalisation()">←</button>
   <button class="about-close" onclick="toggleNameplateModal()">✕</button>
-  <div class="about-title">Nameplate</div>
+  <div class="about-title">ネームプレート</div>
   <div class="about-body">
     <div id="nameplate-list" class="nameplate-grid"></div>
   </div>
@@ -589,7 +589,7 @@
 <div id="callstyle-modal" class="about-modal">
   <button class="about-back" onclick="backToPersonalisation()">←</button>
   <button class="about-close" onclick="toggleCallStyleModal()">✕</button>
-  <div class="about-title">Call Style</div>
+  <div class="about-title">鳴き演出</div>
   <div class="about-body">
     <div id="callstyle-list" class="nameplate-grid"></div>
   </div>
@@ -601,7 +601,7 @@
 <div id="userstats-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleUserStatsModal()">✕</button>
-  <div class="about-title">My Stats</div>
+  <div class="about-title">戦績</div>
   <div class="about-body">
     <!-- Quick Match (vs. bots, via Find Match) and Room Match (create/join
          a room — may still include bots filling empty seats, but started
@@ -610,10 +610,10 @@
          room.js, byMatchKind in stats.js) — this picks which one
          #stats-body currently shows. See setStatsMatchKind in script.js. -->
     <div class="mode-row" style="margin-bottom:14px;">
-      <button class="mode-btn active" id="btn-stats-quick" onclick="setStatsMatchKind('quick')">Quick Match</button>
-      <button class="mode-btn" id="btn-stats-room" onclick="setStatsMatchKind('room')">Room Match</button>
+      <button class="mode-btn active" id="btn-stats-quick" onclick="setStatsMatchKind('quick')">クイック対戦</button>
+      <button class="mode-btn" id="btn-stats-room" onclick="setStatsMatchKind('room')">ルーム対戦</button>
     </div>
-    <div id="stats-body">Loading…</div>
+    <div id="stats-body">読み込み中…</div>
   </div>
 </div>
 
@@ -627,9 +627,9 @@
 <div id="playhistory-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="togglePlayHistoryModal()">✕</button>
-  <div class="about-title">Play History</div>
+  <div class="about-title">対局履歴</div>
   <div class="about-body">
-    <div id="playhistory-list">Loading…</div>
+    <div id="playhistory-list">読み込み中…</div>
   </div>
 </div>
 
@@ -639,13 +639,13 @@
      the player's own decisions graded by server/analysis.js. -->
 <div id="replay-screen" class="rp-screen" role="dialog" aria-modal="true" aria-labelledby="rp-title">
   <div class="rp-head">
-    <button type="button" class="rp-icon-btn" onclick="closeReplay()" aria-label="Back to Play History">←</button>
+    <button type="button" class="rp-icon-btn" onclick="closeReplay()" aria-label="対局履歴に戻る">←</button>
     <div class="rp-title-wrap">
-      <div class="rp-title" id="rp-title">Replay</div>
+      <div class="rp-title" id="rp-title">牌譜</div>
       <div class="rp-sub" id="rp-sub"></div>
     </div>
-    <div class="rp-rounds" id="rp-rounds" role="tablist" aria-label="Rounds"></div>
-    <button type="button" class="rp-icon-btn rp-side-btn" id="rp-side-btn" onclick="toggleReplaySide()" aria-pressed="true" aria-label="Move review panel" title="Show / hide the move review">☰</button>
+    <div class="rp-rounds" id="rp-rounds" role="tablist" aria-label="局一覧"></div>
+    <button type="button" class="rp-icon-btn rp-side-btn" id="rp-side-btn" onclick="toggleReplaySide()" aria-pressed="true" aria-label="打牌レビュー" title="打牌レビューの表示切替">☰</button>
   </div>
   <div class="rp-main">
     <!-- Loading / no-replay messages only; the replay itself plays on the
@@ -657,25 +657,25 @@
     <div class="rp-dora" id="rp-dora"></div>
     <div class="rp-side">
       <div class="rp-tabs" role="tablist">
-        <button type="button" class="rp-tab active" id="rp-tab-move" onclick="setReplayTab('move')">Move Review</button>
-        <button type="button" class="rp-tab" id="rp-tab-sum" onclick="setReplayTab('sum')">Game Summary</button>
+        <button type="button" class="rp-tab active" id="rp-tab-move" onclick="setReplayTab('move')">打牌レビュー</button>
+        <button type="button" class="rp-tab" id="rp-tab-sum" onclick="setReplayTab('sum')">対局結果</button>
       </div>
       <div class="rp-panel" id="rp-panel-move"></div>
       <div class="rp-panel" id="rp-panel-sum" hidden></div>
     </div>
   </div>
   <div class="rp-foot">
-    <div class="rp-timeline" id="rp-timeline" aria-label="Round timeline"></div>
+    <div class="rp-timeline" id="rp-timeline" aria-label="局のタイムライン"></div>
     <div class="rp-controls">
-      <button type="button" class="rp-ctl" onclick="replayRound(-1)" aria-label="Previous round" title="Previous round">«</button>
-      <button type="button" class="rp-ctl" onclick="replayIssue(-1)" aria-label="Previous flagged move" title="Previous flagged move">‹ ⚑</button>
-      <button type="button" class="rp-ctl" onclick="replayStep(-1)" aria-label="Step back" title="Step back (←)">‹</button>
-      <button type="button" class="rp-ctl rp-play" id="rp-play" onclick="toggleReplayPlay()" aria-label="Play" title="Play / pause (Space)">▶</button>
-      <button type="button" class="rp-ctl" onclick="replayStep(1)" aria-label="Step forward" title="Step forward (→)">›</button>
-      <button type="button" class="rp-ctl" onclick="replayIssue(1)" aria-label="Next flagged move" title="Next flagged move">⚑ ›</button>
-      <button type="button" class="rp-ctl" onclick="replayRound(1)" aria-label="Next round" title="Next round">»</button>
+      <button type="button" class="rp-ctl" onclick="replayRound(-1)" aria-label="前の局" title="前の局">«</button>
+      <button type="button" class="rp-ctl" onclick="replayIssue(-1)" aria-label="前の注目打牌" title="前の注目打牌">‹ ⚑</button>
+      <button type="button" class="rp-ctl" onclick="replayStep(-1)" aria-label="一手戻る" title="一手戻る（←）">‹</button>
+      <button type="button" class="rp-ctl rp-play" id="rp-play" onclick="toggleReplayPlay()" aria-label="再生" title="再生／一時停止（スペース）">▶</button>
+      <button type="button" class="rp-ctl" onclick="replayStep(1)" aria-label="一手進む" title="一手進む（→）">›</button>
+      <button type="button" class="rp-ctl" onclick="replayIssue(1)" aria-label="次の注目打牌" title="次の注目打牌">⚑ ›</button>
+      <button type="button" class="rp-ctl" onclick="replayRound(1)" aria-label="次の局" title="次の局">»</button>
       <span class="rp-pos" id="rp-pos"></span>
-      <label class="rp-toggle"><input type="checkbox" id="rp-show-hands" checked onchange="renderReplay()"> Show all hands</label>
+      <label class="rp-toggle"><input type="checkbox" id="rp-show-hands" checked onchange="renderReplay()"> 全員の手牌を表示</label>
     </div>
   </div>
 </div>
@@ -689,9 +689,9 @@
 <div id="achievements-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleAchievementsModal()">✕</button>
-  <div class="about-title">Achievements</div>
+  <div class="about-title">実績</div>
   <div class="about-body">
-    <div id="achievements-list">Loading…</div>
+    <div id="achievements-list">読み込み中…</div>
   </div>
 </div>
 
@@ -705,16 +705,16 @@
 <div id="changeusername-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleChangeUsernameModal()">✕</button>
-  <div class="about-title">Change Username</div>
+  <div class="about-title">ユーザー名を変更</div>
   <div class="about-body">
-    <div class="ig"><label for="changeusername-current">Current Code</label>
-      <input type="password" id="changeusername-current" maxlength="20" placeholder="Enter current code">
+    <div class="ig"><label for="changeusername-current">現在のコード</label>
+      <input type="password" id="changeusername-current" maxlength="20" placeholder="現在のコードを入力">
     </div>
-    <div class="ig"><label for="changeusername-new">New Username</label>
+    <div class="ig"><label for="changeusername-new">新しいユーザー名</label>
       <input type="text" id="changeusername-new" maxlength="20">
     </div>
     <div id="changeusername-error" class="profile-error"></div>
-    <button class="bp" data-kj="名" onclick="submitChangeUsername()">Save Username</button>
+    <button class="bp" data-kj="名" onclick="submitChangeUsername()">ユーザー名を保存</button>
   </div>
 </div>
 
@@ -724,16 +724,16 @@
 <div id="changecode-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleChangeCodeModal()">✕</button>
-  <div class="about-title">Change Key</div>
+  <div class="about-title">キー変更</div>
   <div class="about-body">
-    <div class="ig"><label for="changecode-current">Current Code</label>
-      <input type="password" id="changecode-current" maxlength="20" placeholder="Enter current code">
+    <div class="ig"><label for="changecode-current">現在のコード</label>
+      <input type="password" id="changecode-current" maxlength="20" placeholder="現在のコードを入力">
     </div>
-    <div class="ig"><label for="changecode-new">New Code</label>
-      <input type="password" id="changecode-new" maxlength="20" placeholder="At least 4 characters">
+    <div class="ig"><label for="changecode-new">新しいコード</label>
+      <input type="password" id="changecode-new" maxlength="20" placeholder="4文字以上">
     </div>
     <div id="changecode-error" class="profile-error"></div>
-    <button class="bp" data-kj="鍵" onclick="submitChangeCode()">Save Key</button>
+    <button class="bp" data-kj="鍵" onclick="submitChangeCode()">キーを保存</button>
   </div>
 </div>
 
@@ -748,40 +748,40 @@
 <div id="friends-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleFriendsModal()">✕</button>
-  <div class="about-title">Friends</div>
+  <div class="about-title">フレンド</div>
   <div class="about-body">
     <div class="friends-my-id">
-      <span class="friends-my-id-label">Your ID</span>
+      <span class="friends-my-id-label">あなたのID</span>
       <code id="friends-my-id">—</code>
-      <button type="button" id="friends-copy-id" onclick="copyMyFriendId()">Copy</button>
+      <button type="button" id="friends-copy-id" onclick="copyMyFriendId()">コピー</button>
     </div>
     <!-- Underline-tab strip, same visual language as Rankings'
          #rank-sort-tabs. The add tab is icon-only (magnifier) — its label
          lives in title/aria-label. -->
     <div class="friends-tabs" id="friends-tabs">
-      <button class="friends-tab active" id="friends-tab-list" onclick="setFriendsTab('list')">Friends</button>
-      <button class="friends-tab" id="friends-tab-recent" onclick="setFriendsTab('recent')" title="People you recently played with">Recently Played</button>
-      <button class="friends-tab friends-tab-icon" id="friends-tab-add" onclick="setFriendsTab('add')" title="Add a Friend" aria-label="Add a Friend">
+      <button class="friends-tab active" id="friends-tab-list" onclick="setFriendsTab('list')">フレンド</button>
+      <button class="friends-tab" id="friends-tab-recent" onclick="setFriendsTab('recent')" title="最近対戦したプレイヤー">最近対戦したプレイヤー</button>
+      <button class="friends-tab friends-tab-icon" id="friends-tab-add" onclick="setFriendsTab('add')" title="フレンドを追加" aria-label="フレンドを追加">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       </button>
     </div>
     <div id="friends-pane-list" class="friends-pane">
       <div id="friend-incoming" class="friends-section"></div>
       <div id="friend-outgoing" class="friends-section"></div>
-      <div class="friends-list-title" id="friends-list-title" style="display:none;">Friends</div>
+      <div class="friends-list-title" id="friends-list-title" style="display:none;">フレンド</div>
       <div id="friends-list" class="icon-grid"></div>
     </div>
     <div id="friends-pane-recent" class="friends-pane" style="display:none;">
-      <p class="friends-recent-hint">Players from your recent games. Send a friend request to anyone you'd like to play with again.</p>
-      <div id="recent-list"><p class="friends-empty">Loading…</p></div>
+      <p class="friends-recent-hint">最近対戦した相手の一覧です。また遊びたい相手にフレンド申請を送れます。</p>
+      <div id="recent-list"><p class="friends-empty">読み込み中…</p></div>
     </div>
     <div id="friends-pane-add" class="friends-pane" style="display:none;">
       <div class="ig">
-        <label for="friend-id-input">Add a friend by ID</label>
-        <input type="text" id="friend-id-input" inputmode="numeric" maxlength="16" placeholder="16-digit ID" autocomplete="off">
+        <label for="friend-id-input">IDでフレンドを追加</label>
+        <input type="text" id="friend-id-input" inputmode="numeric" maxlength="16" placeholder="16桁のID" autocomplete="off">
       </div>
       <div id="friend-add-error" class="profile-error"></div>
-      <button class="bp" data-kj="友" onclick="submitFriendRequest()">Send Request</button>
+      <button class="bp" data-kj="友" onclick="submitFriendRequest()">申請を送る</button>
     </div>
   </div>
 </div>
@@ -794,10 +794,10 @@
 <div id="online-backdrop" class="about-backdrop" onclick="toggleOnlineModal()"></div>
 <div id="online-modal" class="about-modal">
   <button class="about-close" onclick="toggleOnlineModal()">✕</button>
-  <div class="about-title">Online Friends</div>
+  <div class="about-title">オンラインのフレンド</div>
   <div class="about-body">
-    <div id="online-list"><p class="friends-empty">Loading…</p></div>
-    <button class="bp" data-kj="招" id="online-invite-btn" onclick="inviteSelectedOnline()" disabled>Invite to Game</button>
+    <div id="online-list"><p class="friends-empty">読み込み中…</p></div>
+    <button class="bp" data-kj="招" id="online-invite-btn" onclick="inviteSelectedOnline()" disabled>対局に招待</button>
   </div>
 </div>
 
@@ -810,9 +810,9 @@
 <div id="notifications-modal" class="about-modal">
   <button class="about-back" onclick="backToUserProfile()">←</button>
   <button class="about-close" onclick="toggleNotificationsModal()">✕</button>
-  <div class="about-title">Notifications</div>
+  <div class="about-title">通知</div>
   <div class="about-body">
-    <div id="notifications-list">Loading…</div>
+    <div id="notifications-list">読み込み中…</div>
   </div>
 </div>
 
@@ -826,16 +826,16 @@
 <div id="store-backdrop" class="about-backdrop" onclick="toggleStoreModal()"></div>
 <div id="store-modal" class="about-modal">
   <button class="about-close" onclick="toggleStoreModal()">✕</button>
-  <div class="about-title">Store</div>
+  <div class="about-title">ショップ</div>
   <div class="shop-balance" id="shop-balance"><span class="coin-icon" id="shop-coin-icon"></span><span id="shop-coin-amount">0</span></div>
   <div class="about-body">
-    <p class="shop-section-label">Player Icons</p>
+    <p class="shop-section-label">プレイヤーアイコン</p>
     <div id="shop-icon-list" class="shop-grid"></div>
-    <p class="shop-section-label">Nameplates</p>
+    <p class="shop-section-label">ネームプレート</p>
     <div id="shop-nameplate-list" class="shop-grid"></div>
     <!-- How your ツモ/ロン/リーチ is staged in the win/riichi cutscene, seen
          by everyone at the table (see CALLSTYLE_CATALOG / renderShopCallStyles). -->
-    <p class="shop-section-label">Call Styles</p>
+    <p class="shop-section-label">鳴き演出</p>
     <div id="shop-callstyle-list" class="shop-grid"></div>
   </div>
 </div>
@@ -882,7 +882,7 @@
 <div id="terms-backdrop" class="about-backdrop" onclick="toggleTermsModal()"></div>
 <div id="terms-modal" class="about-modal">
   <button class="about-close" onclick="toggleTermsModal()">✕</button>
-  <div class="about-title">Terms of Service</div>
+  <div class="about-title">利用規約</div>
   <div class="about-body">
     <p><em>Last updated: September 2026</em></p>
     <div class="about-section">
@@ -916,7 +916,7 @@
 <div id="privacy-backdrop" class="about-backdrop" onclick="togglePrivacyModal()"></div>
 <div id="privacy-modal" class="about-modal">
   <button class="about-close" onclick="togglePrivacyModal()">✕</button>
-  <div class="about-title">Privacy Policy</div>
+  <div class="about-title">プライバシーポリシー</div>
   <div class="about-body">
     <p><em>Last updated: October 2026</em></p>
     <div class="about-section">
@@ -940,7 +940,7 @@
       <p>You can ask to have your account and its data deleted at any time by sending an account request from About &gt; Contact while logged in.</p>
     </div>
     <div class="about-section">
-      <div class="about-section-title">Changes</div>
+      <div class="about-section-title">変更内容</div>
       <p>This policy may be updated as the game evolves; the "Last updated" date above will change whenever it does.</p>
     </div>
   </div>
@@ -954,21 +954,21 @@
 <div id="feedback-modal" class="about-modal">
   <button class="about-back" onclick="toggleFeedbackModal();toggleAbout();">←</button>
   <button class="about-close" onclick="toggleFeedbackModal()">✕</button>
-  <div class="about-title">Contact</div>
+  <div class="about-title">お問い合わせ</div>
   <div class="about-body">
-    <p>Found a bug, have a suggestion, or want your account deleted? Send a message here. Your display name, the game version, and your browser type are attached so the report can be followed up.</p>
-    <div class="ig"><label for="feedback-category">Topic</label>
+    <p>不具合報告、ご提案、アカウントの削除依頼を送信できます。確認のため、表示名、ゲームのバージョン、ブラウザーの種類が添付されます。</p>
+    <div class="ig"><label for="feedback-category">種類</label>
       <select id="feedback-category">
-        <option value="bug">Bug report</option>
-        <option value="feedback">Feedback / suggestion</option>
-        <option value="account">Account request (e.g. deletion)</option>
+        <option value="bug">不具合報告</option>
+        <option value="feedback">ご意見・ご提案</option>
+        <option value="account">アカウントに関する依頼（削除など）</option>
       </select>
     </div>
-    <div class="ig"><label for="feedback-message">Message</label>
-      <textarea id="feedback-message" maxlength="2000" rows="6" placeholder="What happened? What were you doing when it happened?"></textarea>
+    <div class="ig"><label for="feedback-message">メッセージ</label>
+      <textarea id="feedback-message" maxlength="2000" rows="6" placeholder="何が起きましたか？ そのときどのような操作をしていましたか？"></textarea>
     </div>
     <div id="feedback-error" class="profile-error"></div>
-    <button class="bp" data-kj="送" id="feedback-send" onclick="submitFeedback()">Send</button>
+    <button class="bp" data-kj="送" id="feedback-send" onclick="submitFeedback()">送信</button>
   </div>
 </div>
 
@@ -995,20 +995,20 @@
 <div id="devpanel-backdrop" class="about-backdrop"></div>
 <div id="devpanel-modal" class="about-modal">
   <button class="about-close" onclick="toggleDevPanel()">✕</button>
-  <div class="about-title">Developer Settings</div>
+  <div class="about-title">開発者設定</div>
   <div class="about-body">
     <div id="devpanel-gate">
-      <div class="ig"><label for="dev-secret">Developer Key</label>
+      <div class="ig"><label for="dev-secret">開発者キー</label>
         <input type="password" id="dev-secret" maxlength="60">
       </div>
       <div id="devgate-error" class="profile-error"></div>
-      <button class="bp" data-kj="解" onclick="submitDevKey()">Unlock</button>
+      <button class="bp" data-kj="解" onclick="submitDevKey()">解除</button>
     </div>
 
     <div id="devpanel-content" style="display:none;">
-      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleCreateProfileModal();return false;">Create Profile</a>
-      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleDeleteProfileModal();return false;">Delete Profile</a>
-      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleFeedbackListModal();return false;">Player Reports</a>
+      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleCreateProfileModal();return false;">プロフィールを作成</a>
+      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleDeleteProfileModal();return false;">プロフィールを削除</a>
+      <a href="#" class="hub-link" onclick="toggleDevPanel();toggleFeedbackListModal();return false;">プレイヤーからの報告</a>
       <!-- Clear All Play History — inline (arm/confirm row) rather than its
            own modal like Create/Delete Profile: those need a name/code
            input or a profile picker first, this needs no selection at all
@@ -1016,14 +1016,14 @@
            be empty chrome around one button. Same two-step confirm as
            Delete Profile below for the same reason — destructive, no undo. -->
       <div id="dev-clear-history-confirm-row" style="display:none;margin-top:calc(var(--ui-vmin, 7.2px) * 1.667);">
-        <p class="profile-error" style="min-height:auto;">Clear EVERY profile's play history? This can't be undone.</p>
+        <p class="profile-error" style="min-height:auto;">全プロフィールの対局履歴を消去しますか？ この操作は取り消せません。</p>
         <div class="leave-actions">
-          <button class="leave-btn-stay" data-kj="戻" onclick="cancelClearAllHistory()">Cancel</button>
-          <button class="leave-btn-confirm" data-kj="消" onclick="confirmClearAllHistory()">Clear</button>
+          <button class="leave-btn-stay" data-kj="戻" onclick="cancelClearAllHistory()">キャンセル</button>
+          <button class="leave-btn-confirm" data-kj="消" onclick="confirmClearAllHistory()">消去</button>
         </div>
       </div>
       <div id="devclearhistory-error" class="profile-error"></div>
-      <button class="bp bp-danger" data-kj="消" id="dev-clear-history-btn" onclick="armClearAllHistory()" style="margin-top:calc(var(--ui-vmin, 7.2px) * 1.667);">Clear All Play History</button>
+      <button class="bp bp-danger" data-kj="消" id="dev-clear-history-btn" onclick="armClearAllHistory()" style="margin-top:calc(var(--ui-vmin, 7.2px) * 1.667);">全対局履歴を消去</button>
     </div>
   </div>
 </div>
@@ -1038,16 +1038,16 @@
 <div id="create-profile-modal" class="about-modal">
   <button class="about-back" onclick="backToDevPanel()">←</button>
   <button class="about-close" onclick="toggleCreateProfileModal()">✕</button>
-  <div class="about-title">Create Profile</div>
+  <div class="about-title">プロフィールを作成</div>
   <div class="about-body">
-    <div class="ig"><label for="dev-newname">Profile Name</label>
+    <div class="ig"><label for="dev-newname">プロフィール名</label>
       <input type="text" id="dev-newname" maxlength="20">
     </div>
-    <div class="ig"><label for="dev-newcode">Unlock Code</label>
-      <input type="password" id="dev-newcode" maxlength="20" placeholder="At least 4 characters">
+    <div class="ig"><label for="dev-newcode">解除コード</label>
+      <input type="password" id="dev-newcode" maxlength="20" placeholder="4文字以上">
     </div>
     <div id="devpanel-error" class="profile-error"></div>
-    <button class="bp" data-kj="新" onclick="submitCreateProfile()">Create Profile</button>
+    <button class="bp" data-kj="新" onclick="submitCreateProfile()">プロフィールを作成</button>
   </div>
 </div>
 
@@ -1056,20 +1056,20 @@
 <div id="delete-profile-modal" class="about-modal">
   <button class="about-back" onclick="backToDevPanel()">←</button>
   <button class="about-close" onclick="toggleDeleteProfileModal()">✕</button>
-  <div class="about-title">Delete Profile</div>
+  <div class="about-title">プロフィールを削除</div>
   <div class="about-body">
-    <div class="ig"><label for="dev-delete-select">Profile</label>
+    <div class="ig"><label for="dev-delete-select">プロフィール</label>
       <select id="dev-delete-select"></select>
     </div>
     <div id="dev-delete-confirm-row" style="display:none;">
-      <p class="profile-error" style="min-height:auto;">Delete this profile and all its stats? This can't be undone.</p>
+      <p class="profile-error" style="min-height:auto;">このプロフィールと戦績をすべて削除しますか？ この操作は取り消せません。</p>
       <div class="leave-actions">
-        <button class="leave-btn-stay" data-kj="戻" onclick="cancelDeleteProfile()">Cancel</button>
-        <button class="leave-btn-confirm" data-kj="消" onclick="confirmDeleteProfile()">Delete</button>
+        <button class="leave-btn-stay" data-kj="戻" onclick="cancelDeleteProfile()">キャンセル</button>
+        <button class="leave-btn-confirm" data-kj="消" onclick="confirmDeleteProfile()">削除</button>
       </div>
     </div>
     <div id="devdelete-error" class="profile-error"></div>
-    <button class="bp bp-danger" data-kj="消" id="dev-delete-btn" onclick="armDeleteProfile()">Delete Profile</button>
+    <button class="bp bp-danger" data-kj="消" id="dev-delete-btn" onclick="armDeleteProfile()">プロフィールを削除</button>
   </div>
 </div>
 
@@ -1080,7 +1080,7 @@
 <div id="feedback-list-modal" class="about-modal">
   <button class="about-back" onclick="backToDevPanel()">←</button>
   <button class="about-close" onclick="toggleFeedbackListModal()">✕</button>
-  <div class="about-title">Player Reports</div>
+  <div class="about-title">プレイヤーからの報告</div>
   <div class="about-body">
     <div id="feedback-list"></div>
   </div>
@@ -1089,11 +1089,11 @@
 <!-- Leave-game confirm modal -->
 <div id="leave-backdrop" class="about-backdrop" onclick="cancelLeaveConfirm()"></div>
 <div id="leave-modal" class="about-modal leave-modal">
-  <div class="about-title">Leave Game?</div>
-  <div class="about-body"><p>Your progress in this match will be lost.</p></div>
+  <div class="about-title">対局から退出しますか？</div>
+  <div class="about-body"><p>この対局の進行状況は失われます。</p></div>
   <div class="leave-actions">
-    <button class="leave-btn-confirm" data-kj="退" onclick="confirmLeaveGame()">Leave</button>
-    <button class="leave-btn-stay" data-kj="留" onclick="cancelLeaveConfirm()">Stay</button>
+    <button class="leave-btn-confirm" data-kj="退" onclick="confirmLeaveGame()">退出</button>
+    <button class="leave-btn-stay" data-kj="留" onclick="cancelLeaveConfirm()">対局に戻る</button>
   </div>
 </div>
 
@@ -1102,10 +1102,10 @@
      uiConfirm() in script.js. -->
 <div id="confirm-backdrop" class="about-backdrop" onclick="closeUiConfirm()"></div>
 <div id="confirm-modal" class="about-modal leave-modal">
-  <div class="about-title" id="confirm-title">Confirm</div>
+  <div class="about-title" id="confirm-title">確認</div>
   <div class="about-body"><p id="confirm-message"></p></div>
   <div class="leave-actions">
-    <button class="leave-btn-stay" data-kj="戻" onclick="closeUiConfirm()">Cancel</button>
+    <button class="leave-btn-stay" data-kj="戻" onclick="closeUiConfirm()">キャンセル</button>
     <button class="leave-btn-confirm" data-kj="決" id="confirm-ok-btn">OK</button>
   </div>
 </div>
@@ -1128,7 +1128,7 @@
      earned. -->
 <div id="achv-toast" class="achv-toast">
   <button class="about-close" onclick="closeAchievementUnlock()">✕</button>
-  <div class="achv-toast-title">Achievement Unlocked!</div>
+  <div class="achv-toast-title">実績を解除しました！</div>
   <div id="achv-unlock-body"></div>
 </div>
 
@@ -1144,9 +1144,9 @@
      reuses the exact same joinRoom() the Room List's Join button calls. -->
 <div id="invite-toast" class="achv-toast">
   <button class="about-close" onclick="closeRoomInvite()">✕</button>
-  <div class="achv-toast-title">Room Invite</div>
+  <div class="achv-toast-title">ルームへの招待</div>
   <div id="invite-toast-body"></div>
-  <button class="bp" data-kj="入" id="invite-toast-accept" onclick="acceptRoomInvite()">Join Room</button>
+  <button class="bp" data-kj="入" id="invite-toast-accept" onclick="acceptRoomInvite()">ルームに参加</button>
 </div>
 
 <!-- Daily login bonus notification — same corner-toast pattern as
@@ -1158,7 +1158,7 @@
      path — see claimDailyBonus in server/economy.js). -->
 <div id="coin-toast" class="achv-toast">
   <button class="about-close" onclick="closeCoinBonus()">✕</button>
-  <div class="achv-toast-title">Daily Login Bonus</div>
+  <div class="achv-toast-title">ログインボーナス</div>
   <div id="coin-toast-body"></div>
 </div>
 
@@ -1178,9 +1178,9 @@
 <div id="invite-modal" class="about-modal">
   <button class="about-back" id="invite-modal-back" onclick="closeInviteModal()" style="display:none;">←</button>
   <button class="about-close" onclick="closeInviteModal()">✕</button>
-  <div class="about-title">Invite Players</div>
+  <div class="about-title">プレイヤーを招待</div>
   <div class="about-body">
-    <div id="invite-list" class="icon-grid">Loading…</div>
+    <div id="invite-list" class="icon-grid">読み込み中…</div>
   </div>
 </div>
 
@@ -1195,7 +1195,7 @@
 <div id="choose-profile-backdrop" class="about-backdrop" onclick="toggleChooseProfileModal()"></div>
 <div id="choose-profile-modal" class="about-modal">
   <button class="about-close" onclick="toggleChooseProfileModal()">✕</button>
-  <div class="about-title">Choose a Profile</div>
+  <div class="about-title">プロフィールを選択</div>
   <div class="about-body">
     <div id="lobby-profile-grid" class="icon-grid"></div>
   </div>
@@ -1222,13 +1222,13 @@
        stay hidden for guests (no wallet, no friend graph); onProfileUnlocked
        reveals them, onGuestSelected hides them again. -->
   <div class="lobby-status" id="lobby-status">
-    <button class="lobby-status-btn" id="online-btn" onclick="toggleOnlineModal()" title="Online Friends" aria-label="Online Friends" style="display:none;">
+    <button class="lobby-status-btn" id="online-btn" onclick="toggleOnlineModal()" title="オンラインのフレンド" aria-label="オンラインのフレンド" style="display:none;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
     </button>
-    <div class="coin-count" id="coin-count" role="button" tabindex="0" title="Store" onclick="toggleStoreModal()" style="display:none;"><span class="coin-icon" id="coin-icon"></span><span id="coin-amount">0</span></div>
+    <div class="coin-count" id="coin-count" role="button" tabindex="0" title="ショップ" onclick="toggleStoreModal()" style="display:none;"><span class="coin-icon" id="coin-icon"></span><span id="coin-amount">0</span></div>
   </div>
-  <button class="settings-icon-btn user-icon-btn" id="user-icon-btn" onclick="toggleUserProfile()" title="User Profile" style="display:none;right:calc(var(--ui-vmin, 7.2px) * 5.556);">人</button>
-  <button class="settings-icon-btn" onclick="toggleSettings()" title="Settings">☰</button>
+  <button class="settings-icon-btn user-icon-btn" id="user-icon-btn" onclick="toggleUserProfile()" title="ユーザープロフィール" style="display:none;right:calc(var(--ui-vmin, 7.2px) * 5.556);">人</button>
+  <button class="settings-icon-btn" onclick="toggleSettings()" title="設定">☰</button>
   <div class="logo"><div class="logo-k">雀 心</div><div class="logo-s">Janshin</div></div>
 
   <!-- Log In gate — shown before the game-selection card below (same
@@ -1248,21 +1248,21 @@
            Log In first, rather than leaving straight to the start menu;
            only Log In itself (the top of this card) actually calls
            backToMenu(). -->
-      <button class="back-icon-btn" onclick="lobbyLoginBack()" title="Back">←</button>
-      <h2 id="lobby-login-title">Log In</h2>
+      <button class="back-icon-btn" onclick="lobbyLoginBack()" title="戻る">←</button>
+      <h2 id="lobby-login-title">ログイン</h2>
     </div>
 
     <div id="lobby-login-fields">
       <!-- Continue as Guest sits above the identifier field, right-aligned
            — the one thing on this card that doesn't need a filled-in
            field at all, so it sits apart from the fields themselves. -->
-      <div class="lobby-guest-row"><a href="#" class="lobby-auth-link" onclick="continueAsGuestFromLobby();return false;">Continue as Guest</a></div>
+      <div class="lobby-guest-row"><a href="#" class="lobby-auth-link" onclick="continueAsGuestFromLobby();return false;">ゲストで遊ぶ</a></div>
       <!-- Opens its own window (#choose-profile-modal below) rather than
            expanding inline — picking a name there just fills
            #lobby-identifier and closes that window; from there it behaves
            exactly as if the name had been typed, the password field below
            is unaffected. -->
-      <div><a href="#" class="lobby-auth-link" onclick="toggleChooseProfileModal();return false;">Choose an Existing Profile</a></div>
+      <div><a href="#" class="lobby-auth-link" onclick="toggleChooseProfileModal();return false;">既存のプロフィールを選択</a></div>
       <!-- .ig-float — floating label: "Username"/"Password" live INSIDE
            the box (like a placeholder) until the field is focused or
            filled, then shrink and move to the box's own top edge (see
@@ -1272,38 +1272,38 @@
            the floating label always covers it. -->
       <div class="ig ig-float">
         <input type="text" id="lobby-identifier" maxlength="20" placeholder=" ">
-        <label for="lobby-identifier">Username</label>
+        <label for="lobby-identifier">ユーザー名</label>
       </div>
       <div class="ig ig-float">
         <div class="pw-field">
           <input type="password" id="lobby-password" placeholder=" ">
-          <label for="lobby-password">Password</label>
-          <button type="button" class="pw-eye" tabindex="-1" aria-label="Show password" onclick="togglePasswordVisibility('lobby-password',this)">
+          <label for="lobby-password">パスワード</label>
+          <button type="button" class="pw-eye" tabindex="-1" aria-label="パスワードを表示" onclick="togglePasswordVisibility('lobby-password',this)">
             <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
             <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.3 20.3 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a20.29 20.29 0 0 1-3.22 4.44M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
           </button>
         </div>
       </div>
-      <label class="profile-remember-row"><input type="checkbox" id="lobby-remember"> Remember me</label>
+      <label class="profile-remember-row"><input type="checkbox" id="lobby-remember"> ログイン状態を保持する</label>
       <div id="lobby-login-error" class="profile-error"></div>
-      <button class="bp" data-kj="入" onclick="submitLobbyLogin()">Log In</button>
+      <button class="bp" data-kj="入" onclick="submitLobbyLogin()">ログイン</button>
       <!-- Wrapped in its own block so only the TEXT is clickable
            (.lobby-auth-link is inline-block, sized to its own content)
            rather than the link stretching to fill the whole line the way
            a block-level anchor would. -->
-      <div><a href="#" class="lobby-auth-link" onclick="showLobbySignup();return false;">Create an Account</a></div>
+      <div><a href="#" class="lobby-auth-link" onclick="showLobbySignup();return false;">アカウントを作成</a></div>
     </div>
 
     <div id="lobby-signup-fields" style="display:none;">
       <div class="ig ig-float">
         <input type="text" id="lobby-signup-name" maxlength="20" placeholder=" ">
-        <label for="lobby-signup-name">Name</label>
+        <label for="lobby-signup-name">名前</label>
       </div>
       <div class="ig ig-float">
         <div class="pw-field">
           <input type="password" id="lobby-signup-password" maxlength="72" placeholder=" ">
-          <label for="lobby-signup-password">Password (4+ characters)</label>
-          <button type="button" class="pw-eye" tabindex="-1" aria-label="Show password" onclick="togglePasswordVisibility('lobby-signup-password',this)">
+          <label for="lobby-signup-password">パスワード（4文字以上）</label>
+          <button type="button" class="pw-eye" tabindex="-1" aria-label="パスワードを表示" onclick="togglePasswordVisibility('lobby-signup-password',this)">
             <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
             <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.3 20.3 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a20.29 20.29 0 0 1-3.22 4.44M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
           </button>
@@ -1312,18 +1312,18 @@
       <div class="ig ig-float">
         <div class="pw-field">
           <input type="password" id="lobby-signup-password2" maxlength="72" placeholder=" ">
-          <label for="lobby-signup-password2">Confirm Password</label>
-          <button type="button" class="pw-eye" tabindex="-1" aria-label="Show password" onclick="togglePasswordVisibility('lobby-signup-password2',this)">
+          <label for="lobby-signup-password2">パスワードの確認</label>
+          <button type="button" class="pw-eye" tabindex="-1" aria-label="パスワードを表示" onclick="togglePasswordVisibility('lobby-signup-password2',this)">
             <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
             <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a20.3 20.3 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a20.29 20.29 0 0 1-3.22 4.44M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
           </button>
         </div>
       </div>
-      <label class="profile-remember-row"><input type="checkbox" id="lobby-signup-terms"> I agree to the
-        <a href="#" onclick="toggleTermsModal();return false;">Terms of Service</a> and
-        <a href="#" onclick="togglePrivacyModal();return false;">Privacy Policy</a></label>
+      <label class="profile-remember-row"><input type="checkbox" id="lobby-signup-terms"> 以下に同意します：
+        <a href="#" onclick="toggleTermsModal();return false;">利用規約</a> と
+        <a href="#" onclick="togglePrivacyModal();return false;">プライバシーポリシー</a></label>
       <div id="lobby-signup-error" class="profile-error"></div>
-      <button class="bp" data-kj="登" onclick="submitLobbySignup()">Create Account</button>
+      <button class="bp" data-kj="登" onclick="submitLobbySignup()">アカウント作成</button>
     </div>
   </div>
 
@@ -1334,7 +1334,7 @@
          same visual baseline — see .card-header-row. -->
     <div class="card-header-row">
       <!-- Back-to-menu, this panel's own top-left corner. -->
-      <button class="back-icon-btn" onclick="backToMenu()" title="Back to Menu">←</button>
+      <button class="back-icon-btn" onclick="backToMenu()" title="メニューに戻る">←</button>
       <!-- Live readout of what you're about to play — mode/player-count
            (e.g. "東風戦 TONPUU · 四人麻雀 YONMA"); other active rules go on
            the line right below this whole row (.lobby-rules-summary).
@@ -1343,17 +1343,17 @@
            no-longer-editable settings (renderWaitingRules) — see
            showWaiting/resetLobby in script.js. Static text here is just a
            pre-JS fallback matching the built-in defaults. -->
-      <h2 id="lobby-header">東風戦 TONPUU · 四人麻雀 YONMA</h2>
+      <h2 id="lobby-header">東風戦・四人麻雀</h2>
       <!-- Icon-only versions of what used to be "⚙ Match Settings"/
            "Rankings" text links, this panel's own top-right corner.
            Rankings comes first in DOM order so it renders to the LEFT of
            Match Settings (closest to the corner). Both are hidden once in
            the waiting room — see showWaiting/resetLobby. -->
       <div class="card-icon-btns">
-        <button class="card-icon-btn" id="rankings-icon-btn" onclick="toggleRankings()" title="Rankings">
+        <button class="card-icon-btn" id="rankings-icon-btn" onclick="toggleRankings()" title="ランキング">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="6" height="9"></rect><rect x="9" y="7" width="6" height="14"></rect><rect x="15" y="15" width="6" height="6"></rect></svg>
         </button>
-        <button class="card-icon-btn" id="match-settings-link" onclick="toggleRulesModal()" title="Match Settings">
+        <button class="card-icon-btn" id="match-settings-link" onclick="toggleRulesModal()" title="対局設定">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
@@ -1372,7 +1372,7 @@
     <div class="profile-nameplate" id="profile-nameplate">
       <span class="pnp-icon" id="pnp-icon"></span>
       <span class="pnp-info">
-        <span class="pnp-name" id="pnp-name">Guest</span>
+        <span class="pnp-name" id="pnp-name">ゲスト</span>
         <!-- Kept in sync with currentPlayerTitle by refreshProfileDisplay()
              in script.js, same as #pnp-name above. -->
         <span class="pnp-title" id="pnp-title"></span>
@@ -1382,7 +1382,7 @@
          hover-revealed label inside the nameplate itself, see
          .pnp-change's old comment history), same About-text color as
          .lobby-auth-link. -->
-    <a href="#" class="lobby-auth-link nameplate-logout" onclick="confirmLogout();return false;">Logout</a>
+    <a href="#" class="lobby-auth-link nameplate-logout" onclick="confirmLogout();return false;">ログアウト</a>
     </div>
     <!-- Two distinct entry points, not one ambiguous "Find Match": Quick
          Match goes straight into a game against bots, no waiting room (see
@@ -1390,11 +1390,11 @@
          deliberately finding/hosting a game with a specific person (see
          toggleRoomList/createRoom/joinRoom in script.js). -->
     <div class="lobby-actions" id="lobby-actions">
-      <button class="bp" data-kj="速" id="bfind">Quick Match</button>
-      <button class="bp bp-glass" data-kj="卓" onclick="toggleRoomList()">Room List</button>
+      <button class="bp" data-kj="速" id="bfind">クイック対戦</button>
+      <button class="bp bp-glass" data-kj="卓" onclick="toggleRoomList()">ルーム一覧</button>
     </div>
     <div class="wa" id="wa">
-      <div class="wm" id="wmsg">Looking for players...</div>
+      <div class="wm" id="wmsg">対戦相手を探しています…</div>
       <div class="slots" id="slots">
         <div class="slot"><span class="si">🀄</span></div><div class="slot"><span class="si">🀄</span></div>
         <div class="slot"><span class="si">🀄</span></div><div class="slot"><span class="si">🀄</span></div>
@@ -1408,9 +1408,9 @@
            text link rather than a third button — Ready/Cancel are already
            two full-width buttons on this panel, and Invite is a much
            rarer, lower-stakes action than either. -->
-      <a href="#" class="invite-link" id="binvite" onclick="openInviteModal('waiting');return false;" style="display:none;">✉ Invite Players</a>
-      <button class="bp ready-btn" data-kj="準" id="bready">Ready</button>
-      <button class="bs" data-kj="戻" id="bcancel">✕ Cancel</button>
+      <a href="#" class="invite-link" id="binvite" onclick="openInviteModal('waiting');return false;" style="display:none;">✉ プレイヤーを招待</a>
+      <button class="bp ready-btn" data-kj="準" id="bready">準備完了</button>
+      <button class="bs" data-kj="戻" id="bcancel">✕ キャンセル</button>
     </div>
   </div>
 </div>
@@ -1423,8 +1423,8 @@
     <div class="tb-title"><span class="tb-jp">雀心</span> <span class="tb-en">Janshin</span> <span id="tb-mode" class="tb-mode-label"></span></div>
     <div class="tb-st" id="tst">—</div>
     <div class="tb-right">
-      <button class="bl" id="bleave">✕ Leave</button>
-      <button class="settings-icon-btn" id="bsettings" title="Settings">☰</button>
+      <button class="bl" id="bleave">✕ 退出</button>
+      <button class="settings-icon-btn" id="bsettings" title="設定">☰</button>
     </div>
   </div>
 
@@ -1436,7 +1436,7 @@
       <div class="ld-dot" style="animation-delay:.2s"></div>
       <div class="ld-dot" style="animation-delay:.4s"></div>
     </div>
-    <div class="gl-label">DEALING TILES</div>
+    <div class="gl-label">配牌中</div>
   </div>
 
   <div class="table">
@@ -1580,21 +1580,21 @@
     <div class="assist-bar" id="assist-bar">
       <!-- Line icons, one set at one stroke weight (matching the chat bar's own
            below): magnifier with +, open book, lightbulb. -->
-      <button class="assist-btn" id="bmagnify" onclick="openMagnify()" title="Magnify Hand" aria-label="Magnify hand">
+      <button class="assist-btn" id="bmagnify" onclick="openMagnify()" title="手牌を拡大" aria-label="手牌を拡大">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/><path d="M10.5 8v5M8 10.5h5"/></svg>
       </button>
-      <button class="assist-btn" id="byakuref" onclick="toggleYakuRef()" title="Yaku Reference" aria-label="Yaku reference">
+      <button class="assist-btn" id="byakuref" onclick="toggleYakuRef()" title="役一覧" aria-label="役一覧">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>
       </button>
-      <button class="assist-btn" id="badvice" onclick="requestAdvice()" title="Help — analyze my hand" aria-label="Analyze my hand">
+      <button class="assist-btn" id="badvice" onclick="requestAdvice()" title="ヘルプ：手牌を分析" aria-label="手牌を分析">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>
       </button>
     </div>
-    <button class="chat-color-btn" id="chat-color-btn" title="Message colour" aria-label="Choose message colour" aria-expanded="false"></button>
-    <button class="chat-emoji-btn" id="chat-emoji-btn" title="React with an emoji" aria-label="React with an emoji" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 1.9 3.5 1.9s2.6-.6 3.5-1.9"/><path d="M9.2 9.6h.01M14.8 9.6h.01" stroke-width="2.4"/></svg></button>
-    <input class="chat-input" id="chat-input" placeholder="Say something…" maxlength="40" autocomplete="off" aria-label="Chat message">
-    <button class="chat-send" id="chat-send" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-4 16-4.5-6.5L4 12Z"/><path d="m11.5 13.5 4-4"/></svg></button>
-    <button class="chat-hist-btn" id="chat-hist-btn" title="Chat history" aria-label="Chat history">
+    <button class="chat-color-btn" id="chat-color-btn" title="文字色" aria-label="文字色を選択" aria-expanded="false"></button>
+    <button class="chat-emoji-btn" id="chat-emoji-btn" title="絵文字でリアクション" aria-label="絵文字でリアクション" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 1.9 3.5 1.9s2.6-.6 3.5-1.9"/><path d="M9.2 9.6h.01M14.8 9.6h.01" stroke-width="2.4"/></svg></button>
+    <input class="chat-input" id="chat-input" placeholder="メッセージを入力…" maxlength="40" autocomplete="off" aria-label="チャットメッセージ">
+    <button class="chat-send" id="chat-send" title="送信" aria-label="送信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-4 16-4.5-6.5L4 12Z"/><path d="m11.5 13.5 4-4"/></svg></button>
+    <button class="chat-hist-btn" id="chat-hist-btn" title="チャット履歴" aria-label="チャット履歴">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
       <span class="badge" id="chat-badge">0</span>
     </button>
@@ -1612,7 +1612,7 @@
   <!-- History popup -->
   <div class="chat-panel" id="chat-panel">
     <div class="chat-panel-header">
-      <span>Chat History</span>
+      <span>チャット履歴</span>
       <button class="chat-close" id="chat-close">✕</button>
     </div>
     <div class="chat-history" id="chat-history"></div>
@@ -1632,7 +1632,7 @@
          already a friend, and only when you're playing as a profile
          yourself — see renderPlayerPopover in script.js. Click asks to
          confirm, then sends a friend request. -->
-    <button class="pp-addfriend" id="pp-addfriend" style="display:none;" onclick="addFriendFromPopover()">＋ Add Friend</button>
+    <button class="pp-addfriend" id="pp-addfriend" style="display:none;" onclick="addFriendFromPopover()">＋ フレンド追加</button>
   </div>
 
 </div>
@@ -1650,9 +1650,9 @@
          already shows in #rehn below, so the indicator here is just a
          plain position count, not a repeat of it. -->
     <div class="re-winner-nav" id="re-winner-nav">
-      <button class="re-winner-arrow" id="re-winner-prev" type="button" aria-label="Previous winner" onclick="stepWinnerNav(-1)">◀</button>
+      <button class="re-winner-arrow" id="re-winner-prev" type="button" aria-label="前の和了者" onclick="stepWinnerNav(-1)">◀</button>
       <span class="re-winner-indicator" id="re-winner-indicator"></span>
-      <button class="re-winner-arrow" id="re-winner-next" type="button" aria-label="Next winner" onclick="stepWinnerNav(1)">▶</button>
+      <button class="re-winner-arrow" id="re-winner-next" type="button" aria-label="次の和了者" onclick="stepWinnerNav(1)">▶</button>
     </div>
     <!-- Wraps just the per-winner info (not #re-tenpai/#rest below, which
          aren't winner-specific) so switching winners can slide/fade this
@@ -1669,13 +1669,13 @@
     <div class="coin-reward" id="coin-reward"></div>
     <div class="reb">
       <!-- data-jp is each button's brush kanji label (.reb-btn::before). -->
-      <button id="bview-results" class="bp reb-btn reb-btn-gold" data-jp="結果" style="display:none;" onclick="showGameOverResults()">View Results</button>
+      <button id="bview-results" class="bp reb-btn reb-btn-gold" data-jp="結果" style="display:none;" onclick="showGameOverResults()">結果を見る</button>
       <div class="reb-split">
         <div class="reb-left">
-          <button id="bplay-again" class="bp reb-btn reb-btn-green" data-jp="再戦" style="display:none;" onclick="onPlayAgainClick()">Play Again</button>
-          <button id="bplay-again-start" class="bp reb-btn reb-btn-gold" data-jp="開始" style="display:none;" onclick="wss({type:'play_again_start'})">Start New Game</button>
+          <button id="bplay-again" class="bp reb-btn reb-btn-green" data-jp="再戦" style="display:none;" onclick="onPlayAgainClick()">もう一度遊ぶ</button>
+          <button id="bplay-again-start" class="bp reb-btn reb-btn-gold" data-jp="開始" style="display:none;" onclick="wss({type:'play_again_start'})">新しい対局を始める</button>
         </div>
-        <button id="bend-menu" class="bp reb-btn reb-btn-red" data-jp="退出" style="display:none;" onclick="leaveRoomFromGameOver()">Leave Room</button>
+        <button id="bend-menu" class="bp reb-btn reb-btn-red" data-jp="退出" style="display:none;" onclick="leaveRoomFromGameOver()">ルームを退出</button>
       </div>
     </div>
     <div id="play-again-status" class="ready-status"></div>
@@ -1687,7 +1687,7 @@
        startRoundReadyCountdown / sendRoundReady in script.js). -->
   <div class="re-next" id="re-next" hidden>
     <div id="ready-status" class="ready-status"></div>
-    <button id="bround-ready" class="re-next-btn" type="button" onclick="sendRoundReady()">Ready</button>
+    <button id="bround-ready" class="re-next-btn" type="button" onclick="sendRoundReady()">準備完了</button>
     <i class="re-next-bar" id="re-next-bar"></i>
   </div>
 </div>

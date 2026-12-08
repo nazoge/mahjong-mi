@@ -3960,8 +3960,8 @@ body{background:#060c07;color:var(--cream);font-family:'Noto Sans JP',sans-serif
 .rp-mark-best{outline:2px solid #7fd18b;outline-offset:1px;}
 .rp-mark-you::after,.rp-mark-best::after{position:absolute;left:50%;bottom:100%;translate:-50% calc(var(--u) * -.35);white-space:nowrap;
   font-size:calc(var(--u) * 1);font-weight:700;letter-spacing:.06em;padding:0 calc(var(--u) * .4);color:#111;}
-.rp-mark-you::after{content:"You";background:#e86060;}
-.rp-mark-best::after{content:"Best";background:#7fd18b;}
+.rp-mark-you::after{content:"自分";background:#e86060;}
+.rp-mark-best::after{content:"推奨";background:#7fd18b;}
 
 /* ── Side panel ── */
 .rp-side{display:flex;flex-direction:column;min-height:0;min-width:0;background:#141a16;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);}

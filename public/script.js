@@ -882,7 +882,7 @@ function onMsg(m){
       const b=$('pp-addfriend');
       if(b){
         b.disabled=true;
-        b.textContent=m.ok?(m.autoAccepted?'Friend added':'Friend request sent'):(m.error||'Request failed');
+        b.textContent=m.ok?(m.autoAccepted?'フレンドを追加しました':'フレンド申請を送信しました'):(m.error||'申請に失敗しました');
       }
       if(m.ok&&$('friends-modal').classList.contains('visible')) wss({type:'get_friends'});
       return;
@@ -963,7 +963,7 @@ function onMsg(m){
         // If the preview modal is still open on the item that was just
         // bought, refresh it in place too (Buy -> Equip) — it was closed
         // out from under the confirm dialog otherwise stayed open on stale
-        // "Buy" state until the player closed and reopened it.
+        // "購入" state until the player closed and reopened it.
         if(shopPreviewItem?.item?.id===m.itemId) renderShopPreview();
       } else {
         toast(m.error||'Could not buy that.');
@@ -1299,7 +1299,7 @@ function rnCmp(a,b){
 function rnSave(){ try{ localStorage.setItem('mj-release-seen',JSON.stringify(rnState)); }catch(e){} }
 function initReleaseNotes(){
   $('about-version').textContent=APP_VERSION;
-  $('start-version').innerHTML=APP_VERSION?`<a href="#" class="st-whatsnew" onclick="toggleWhatsNew();return false;"><span>${APP_VERSION}</span><i aria-hidden="true">·</i><b>What's new</b></a>`:'';
+  $('start-version').innerHTML=APP_VERSION?`<a href="#" class="st-whatsnew" onclick="toggleWhatsNew();return false;"><span>${APP_VERSION}</span><i aria-hidden="true">·</i><b>更新情報</b></a>`:'';
   if(!RN_LIST.length) return;
   const cur=RN_LIST[0].version;
   let saved=null;
@@ -1326,12 +1326,12 @@ function toggleWhatsNew(){
 // Every published version, newest first; older ones dimmed. A section with
 // nothing in it is left out.
 function renderWhatsNew(){
-  const fmt=d=>{ const t=new Date(d+'T00:00:00'); return isNaN(t)?d:t.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}); };
+  const fmt=d=>{ const t=new Date(d+'T00:00:00'); return isNaN(t)?d:t.toLocaleDateString('ja-JP',{day:'numeric',month:'short',year:'numeric'}); };
   $('whatsnew-body').innerHTML=RN_LIST.map((e,i)=>`<section class="wn-rel${i?' wn-old':''}">
     <div class="wn-ver"><b>v${escHtml(e.version)}</b><span>${escHtml(fmt(e.date))}</span></div>
     ${RN_SECTIONS.filter(([k])=>(e[k]||[]).length).map(([k,label])=>`<div class="wn-head">${label}</div>
       <ul class="wn-list">${e[k].map(t=>`<li>${escHtml(t)}</li>`).join('')}</ul>`).join('')}
-  </section>`).join('')||'<p>No release notes yet.</p>';
+  </section>`).join('')||'<p>更新情報はありません。</p>';
 }
 
 // ── Friends & notifications ─────────────────────────────────────────────
@@ -1356,7 +1356,7 @@ function toggleNotificationsModal(){
   const backdrop=$('notifications-backdrop');
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
-  $('notifications-list').textContent='Loading…';
+  $('notifications-list').textContent='読み込み中…';
   modal.classList.add('visible');
   backdrop.classList.add('visible');
   markReleaseRead();
@@ -1374,7 +1374,7 @@ function renderNotifications(m){
     items.push({type:'release',ts:rnState.ts,read:rnState.read});
     items.sort((a,b)=>(b.ts||0)-(a.ts||0));
   }
-  if(!items.length){ box.innerHTML='<p class="friends-empty">No notifications yet.</p>'; return; }
+  if(!items.length){ box.innerHTML='<p class="friends-empty">通知はありません。</p>'; return; }
   box.innerHTML='';
   for(const it of items){
     const row=document.createElement('div');
@@ -1410,13 +1410,13 @@ function toggleFriendsModal(){
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
   $('friends-my-id').textContent=myProfileId||'—';
-  clearTimeout(_copyIdRevertTimer); $('friends-copy-id').textContent='Copy';
+  clearTimeout(_copyIdRevertTimer); $('friends-copy-id').textContent='コピー';
   $('friend-add-error').textContent='';
   $('friend-id-input').value='';
   $('friend-incoming').innerHTML='';
   $('friend-outgoing').innerHTML='';
-  $('friends-list').innerHTML='<p class="friends-empty">Loading…</p>';
-  $('recent-list').innerHTML='<p class="friends-empty">Loading…</p>';
+  $('friends-list').innerHTML='<p class="friends-empty">読み込み中…</p>';
+  $('recent-list').innerHTML='<p class="friends-empty">読み込み中…</p>';
   setFriendsTab('list');
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -1481,7 +1481,7 @@ function renderFriends(m){
   const canInvite=isRoomHost && !inGame && $('wa').style.display==='block';
   const friends=m.friends||[];
   $('friends-list-title').style.display=friends.length?'':'none';
-  if(!friends.length){ list.innerHTML='<p class="friends-empty">No friends yet — add one by ID from the search tab above.</p>'; return; }
+  if(!friends.length){ list.innerHTML='<p class="friends-empty">フレンドがいません。ID検索からフレンドを追加できます。</p>'; return; }
   list.innerHTML=friends.map(f=>{
     const dot=f.online?'<span class="friend-dot" title="Online"></span>':(f.busy?'<span class="friend-dot friend-dot-busy" title="In a game"></span>':'');
     const invite=(canInvite&&f.online&&!f.busy)?`<button onclick="inviteFriendToRoom('${escAttr(f.name)}')">Invite</button>`:'';
@@ -1519,7 +1519,7 @@ function relTime(ts){
   const h=Math.floor(m/60); if(h<24) return `${h}h ago`;
   const d=Math.floor(h/24); if(d<7) return `${d}d ago`;
   const w=Math.floor(d/7); if(w<5) return `${w}w ago`;
-  return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  return new Date(ts).toLocaleDateString('ja-JP',{month:'short',day:'numeric'});
 }
 
 // Recently Played tab — one row per profile the server says we've recently
@@ -1555,7 +1555,7 @@ function renderRecentPlayers(m){
 // this goes straight through send_friend_request (no ID typing). Optimistic
 // button state; the 'friend_request_result' handler refreshes the tab.
 function addRecentFriend(id,btn){
-  if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+  if(btn){ btn.disabled=true; btn.textContent='送信中…'; }
   recentRequestPending=true;
   wss({type:'send_friend_request',toId:id});
 }
@@ -1564,8 +1564,8 @@ let recentRequestPending=false;
 function submitFriendRequest(){
   const inp=$('friend-id-input'); if(!inp) return;
   const id=inp.value.trim();
-  if(!/^\d{16}$/.test(id)){ $('friend-add-error').textContent='Enter a 16-digit ID.'; return; }
-  if(id===myProfileId){ $('friend-add-error').textContent="That's your own ID."; return; }
+  if(!/^\d{16}$/.test(id)){ $('friend-add-error').textContent='16桁のIDを入力してください。'; return; }
+  if(id===myProfileId){ $('friend-add-error').textContent="自分のIDには申請できません。"; return; }
   $('friend-add-error').textContent='';
   wss({type:'send_friend_request',toId:id});
 }
@@ -1584,9 +1584,9 @@ function toggleOnlineModal(){
     modal.classList.remove('visible'); backdrop.classList.remove('visible'); return;
   }
   onlineSelected=new Set();
-  $('online-list').innerHTML='<p class="friends-empty">Loading…</p>';
+  $('online-list').innerHTML='<p class="friends-empty">読み込み中…</p>';
   $('online-invite-btn').disabled=true;
-  $('online-invite-btn').textContent='Invite to Game';
+  $('online-invite-btn').textContent='対局に招待';
   modal.classList.add('visible');
   backdrop.classList.add('visible');
   wss({type:'get_online_friends'});
@@ -1600,7 +1600,7 @@ function renderOnlineFriends(m){
   const list=$('online-list'); if(!list) return;
   const players=m.players||[];
   if(!players.length){
-    list.innerHTML='<p class="friends-empty">None of your friends are online right now.</p>';
+    list.innerHTML='<p class="friends-empty">オンラインのフレンドはいません。</p>';
     updateOnlineInviteBtn();
     return;
   }
@@ -1632,7 +1632,7 @@ function updateOnlineInviteBtn(){
   const btn=$('online-invite-btn'); if(!btn) return;
   const n=onlineSelected.size;
   btn.disabled=n===0;
-  btn.textContent=n?`Invite to Game (${n})`:'Invite to Game';
+  btn.textContent=n?`対局に招待（${n}人）`:'対局に招待';
 }
 
 // Do something with the picked names. Two cases:
@@ -1691,7 +1691,7 @@ function copyMyFriendId(){
     if(!btn) return;
     btn.textContent=txt;
     clearTimeout(_copyIdRevertTimer);
-    _copyIdRevertTimer=setTimeout(()=>{ btn.textContent='Copy'; },1600);
+    _copyIdRevertTimer=setTimeout(()=>{ btn.textContent='コピー'; },1600);
   };
   copyToClipboard(myProfileId).then(()=>flash('Copied'),()=>flash('Copy failed'));
 }
@@ -1772,7 +1772,7 @@ function toggleUserStatsModal(){
   currentStatsMatchKind='quick';
   $('btn-stats-quick').classList.add('active');
   $('btn-stats-room').classList.remove('active');
-  $('stats-body').textContent='Loading…';
+  $('stats-body').textContent='読み込み中…';
   wss({type:'get_stats'});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -1790,7 +1790,7 @@ function togglePlayHistoryModal(){
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
   phDetailCache={};
-  $('playhistory-list').textContent='Loading…';
+  $('playhistory-list').textContent='読み込み中…';
   wss({type:'get_game_history'});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -1820,12 +1820,12 @@ const ORDINALS=['1st','2nd','3rd','4th'];
 // scrolling back through several games' rounds stays in one place.
 function renderPlayHistory(games){
   const body=$('playhistory-list');
-  if(!games||!games.length){ body.innerHTML='<p>No games played yet.</p>'; return; }
+  if(!games||!games.length){ body.innerHTML='<p>対局履歴はありません。</p>'; return; }
   body.innerHTML='';
   for(const g of games){
     const seat=g.seat;
-    const dateStr=new Date(g.date).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-    const ruleLabel=`${g.gameMode==='hanchan'?'Hanchan':'Tonpuu'} · ${g.variant==='sanma'?'Sanma':'Yonma'} · ${g.matchKind==='quick'?'Quick Match':'Room Match'}`;
+    const dateStr=new Date(g.date).toLocaleString('ja-JP',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    const ruleLabel=`${g.gameMode==='hanchan'?'半荘戦':'東風戦'} · ${g.variant==='sanma'?'三人麻雀':'四人麻雀'} · ${g.matchKind==='quick'?'クイック対戦':'ルーム対戦'}`;
     const standings=(g.playerNames||[]).map((name,i)=>({
       seat:i,name,place:g.placements?.[i],score:g.finalScores?.[i],
     })).sort((a,b)=>(a.place||99)-(b.place||99));
@@ -1851,8 +1851,8 @@ function renderPlayHistory(games){
         </span>
         <span class="ph-game-standings">${standingsHtml}</span>
       </span>
-      <button type="button" class="ph-replay-btn"${g.hasReplay?'':' disabled title="Replays are recorded for games played from this version on"'} aria-label="Watch replay with move review"><span class="ph-replay-ic" aria-hidden="true">▶</span>Replay</button>
-      <button type="button" class="ph-game-chevron" aria-label="Show round breakdown">▾</button>`;
+      <button type="button" class="ph-replay-btn"${g.hasReplay?'':' disabled title="Replays are recorded for games played from this version on"'} aria-label="打牌レビュー付きの牌譜を見る"><span class="ph-replay-ic" aria-hidden="true">▶</span>Replay</button>
+      <button type="button" class="ph-game-chevron" aria-label="局の詳細を表示">▾</button>`;
     const detailWrap=document.createElement('div'); detailWrap.className='ph-game-detail';
     row.appendChild(head); row.appendChild(detailWrap);
     phHasReplay[g.id]=!!g.hasReplay;
@@ -1872,7 +1872,7 @@ function togglePlayHistoryGame(gameId,row,detailWrap,mySeat){
   if(row.classList.contains('open')){ row.classList.remove('open'); return; }
   row.classList.add('open');
   if(phDetailCache[gameId]){ renderPlayHistoryDetail(detailWrap,phDetailCache[gameId],mySeat); return; }
-  detailWrap.innerHTML='<p class="ph-loading">Loading…</p>';
+  detailWrap.innerHTML='<p class="ph-loading">読み込み中…</p>';
   phPendingDetail={gameId,detailWrap,mySeat};
   wss({type:'get_game_history_detail',gameId});
 }
@@ -1893,7 +1893,7 @@ function onGameHistoryDetail(m){
 function renderPlayHistoryDetail(container,game,mySeat){
   container.innerHTML='';
   const rounds=game.rounds||[];
-  if(!rounds.length){ container.innerHTML='<p class="ph-loading">No round data.</p>'; return; }
+  if(!rounds.length){ container.innerHTML='<p class="ph-loading">局のデータがありません。</p>'; return; }
   // Two passes: append every card first, THEN run each one's tile-row fit
   // pass (see buildHistoryRoundCard's own comment) — fitEndTileSize needs
   // a real clientWidth to measure against, which .ph-round-card doesn't
@@ -1906,7 +1906,7 @@ function renderPlayHistoryDetail(container,game,mySeat){
       const watch=document.createElement('button');
       watch.type='button'; watch.className='ph-round-watch';
       watch.innerHTML='<span aria-hidden="true">▶</span> Watch';
-      watch.setAttribute('aria-label','Watch this round in the replay viewer');
+      watch.setAttribute('aria-label','この局の牌譜を見る');
       watch.onclick=()=>openReplay(game.id,ri);
       card.querySelector('.ph-round-head')?.appendChild(watch);
     }
@@ -1920,7 +1920,7 @@ function renderPlayHistoryDetail(container,game,mySeat){
 // uses, kept as its own copy here rather than a shared constant so this
 // file's two renderers (live vs. history) can't accidentally couple to each
 // other's exact needs later.
-const phReasonLabels={tsumo:'ツモ - TSUMO',ron:'ロン - RON',draw:'流局 - Exhaustive Draw',suukaikan:'四開槓 - Suukaikan',nagashi:'流し満貫 - Mangan at Draw',kyuushu:'九種九牌 - Kyuushu Kyuuhai',chonbo:'チョンボ - Chonbo'};
+const phReasonLabels={tsumo:'ツモ',ron:'ロン',draw:'流局',suukaikan:'四開槓',nagashi:'流し満貫',kyuushu:'九種九牌',chonbo:'チョンボ'};
 
 // One round's worth of the same information the live round-results screen
 // (#s-end, see onEnd) shows — winner/hand/yaku/dora/score-deltas — built
@@ -1954,7 +1954,7 @@ function buildHistoryRoundCard(round,mySeat){
   const wind=round.displayWind||round.roundWind||1;
   const rnd=round.displayRound||round.round||1;
   const head=document.createElement('div'); head.className='ph-round-head';
-  head.innerHTML=`<span class="ph-round-kyoku">${windChar[wind-1]}${rnd}局 ${round.honba||0}本場</span><span class="ph-round-reason">${escHtml(phReasonLabels[round.reason]||'Round Over')}</span>`;
+  head.innerHTML=`<span class="ph-round-kyoku">${windChar[wind-1]}${rnd}局 ${round.honba||0}本場</span><span class="ph-round-reason">${escHtml(phReasonLabels[round.reason]||'局終了')}</span>`;
   card.appendChild(head);
 
   const names=round.playerNames||[];
@@ -1982,8 +1982,8 @@ function buildHistoryRoundCard(round,mySeat){
     }
     if((round.dora||[]).length||(round.uraDora||[]).length){
       const dr=document.createElement('div');dr.className='re-dora-row';
-      if((round.dora||[]).length){ const lbl=document.createElement('span');lbl.className='re-dora-lbl';lbl.textContent='Dora'; dr.appendChild(lbl); for(const t of round.dora) dr.appendChild(mkElMd(t)); }
-      if((round.uraDora||[]).length){ const lbl2=document.createElement('span');lbl2.className='re-dora-lbl re-ura-lbl';lbl2.textContent='Ura Dora'; dr.appendChild(lbl2); for(const t of round.uraDora) dr.appendChild(mkElMd(t)); }
+      if((round.dora||[]).length){ const lbl=document.createElement('span');lbl.className='re-dora-lbl';lbl.textContent='ドラ'; dr.appendChild(lbl); for(const t of round.dora) dr.appendChild(mkElMd(t)); }
+      if((round.uraDora||[]).length){ const lbl2=document.createElement('span');lbl2.className='re-dora-lbl re-ura-lbl';lbl2.textContent='裏ドラ'; dr.appendChild(lbl2); for(const t of round.uraDora) dr.appendChild(mkElMd(t)); }
       card.appendChild(dr);
     }
     const handTiles=(round.hand||[]).filter(Boolean);
@@ -2031,7 +2031,7 @@ function buildHistoryRoundCard(round,mySeat){
       });
       card.appendChild(tp);
     } else {
-      const info=document.createElement('div'); info.className='ph-round-info'; info.textContent='All players noten.';
+      const info=document.createElement('div'); info.className='ph-round-info'; info.textContent='全員ノーテン';
       card.appendChild(info);
     }
   } else if(round.reason==='nagashi'){
@@ -2041,7 +2041,7 @@ function buildHistoryRoundCard(round,mySeat){
     card.appendChild(info);
   } else {
     const info=document.createElement('div'); info.className='ph-round-info';
-    info.textContent=phReasonLabels[round.reason]||'Round Over';
+    info.textContent=phReasonLabels[round.reason]||'局終了';
     card.appendChild(info);
   }
 
@@ -2159,8 +2159,8 @@ const RP_SEV={
 const rpSevTip=k=>escHtml(`${RP_SEV[k].label}: ${RP_SEV[k].desc}`);
 const RP_FLAGGED=new Set(['tip','inaccuracy','mistake','blunder']);
 const RP_WIND=['東','南','西','北'];
-const RP_OUTCOME={tsumo:'Won by Tsumo',ron:'Won by Ron',dealin:'Dealt in',tsumoed:'Opponent tsumo',otherwin:'Opponent won',
-  tenpai:'Draw · tenpai',noten:'Draw · noten',draw:'Draw',kyuushu:'Abortive draw',suukaikan:'Abortive draw',nagashi:'Nagashi Mangan',chonbo:'Chonbo'};
+const RP_OUTCOME={tsumo:'ツモ和了',ron:'ロン和了',dealin:'Dealt in',tsumoed:'相手がツモ和了',otherwin:'相手が和了',
+  tenpai:'Draw · tenpai',noten:'Draw · noten',draw:'Draw',kyuushu:'Abortive draw',suukaikan:'Abortive draw',nagashi:'流し満貫',chonbo:'チョンボ'};
 
 // SVG strings by (code,w,h) — a frame redraws ~150 tiles, most of them the
 // same handful of faces at the same few sizes.
@@ -2192,9 +2192,9 @@ function openReplay(gameId,round=0){
   rpPending={gameId,round};
   const scr=$('replay-screen');
   scr.classList.add('visible');
-  $('rp-title').textContent='Replay';
-  $('rp-sub').textContent='Loading…';
-  $('rp-table').innerHTML='<p class="rp-empty">Loading replay and analysis…</p>';
+  $('rp-title').textContent='牌譜';
+  $('rp-sub').textContent='読み込み中…';
+  $('rp-table').innerHTML='<p class="rp-empty">牌譜と分析を読み込んでいます…</p>';
   $('rp-panel-move').innerHTML=''; $('rp-panel-sum').innerHTML='';
   $('rp-rounds').innerHTML=''; $('rp-timeline').innerHTML='';
   wss({type:'get_game_replay',gameId});
@@ -2212,7 +2212,7 @@ function onGameReplay(m){
   // The replay borrows the live game's table (#s-game) — never during a game.
   if(inGame){
     $('rp-sub').textContent='';
-    $('rp-table').innerHTML='<p class="rp-empty">Replays can be watched once this game is over.</p>';
+    $('rp-table').innerHTML='<p class="rp-empty">対局終了後に牌譜を確認できます。</p>';
     return;
   }
   stopReplayPlay();
@@ -2220,8 +2220,8 @@ function onGameReplay(m){
   const ui=parseFloat(getComputedStyle($('replay-screen')).getPropertyValue('--ui-vmin'))||7.2;
   rp={game:m.game,analysis:m.analysis,round:Math.min(startRound,m.game.replay.rounds.length-1),frame:0,timer:null,tab:'move',miniW:Math.max(12,Math.round(ui*2.1)),tv:null};
   const g=m.game;
-  const dateStr=new Date(g.date).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-  $('rp-sub').textContent=`${g.gameMode==='hanchan'?'Hanchan':'Tonpuu'} · ${g.variant==='sanma'?'Sanma':'Yonma'} · ${dateStr}`;
+  const dateStr=new Date(g.date).toLocaleString('ja-JP',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  $('rp-sub').textContent=`${g.gameMode==='hanchan'?'半荘戦':'東風戦'} · ${g.variant==='sanma'?'三人麻雀':'四人麻雀'} · ${dateStr}`;
   const tabs=$('rp-rounds'); tabs.innerHTML='';
   g.replay.rounds.forEach((round,ri)=>{
     const b=document.createElement('button');
@@ -2277,7 +2277,7 @@ function toggleReplayPlay(){
   if(!rp) return;
   if(rp.timer){ stopReplayPlay(); return; }
   if(rp.frame>=rp.game.replay.rounds[rp.round].ev.length) replayGoto(rp.round,0);
-  $('rp-play').textContent='❚❚'; $('rp-play').setAttribute('aria-label','Pause');
+  $('rp-play').textContent='❚❚'; $('rp-play').setAttribute('aria-label','一時停止');
   rp.timer=setInterval(()=>{
     if(!rp) return;
     const len=rp.game.replay.rounds[rp.round].ev.length;
@@ -2290,7 +2290,7 @@ function toggleReplayPlay(){
 }
 function stopReplayPlay(){
   if(rp&&rp.timer){ clearInterval(rp.timer); rp.timer=null; }
-  const b=$('rp-play'); if(b){ b.textContent='▶'; b.setAttribute('aria-label','Play'); }
+  const b=$('rp-play'); if(b){ b.textContent='▶'; b.setAttribute('aria-label','再生'); }
 }
 function setReplayTab(tab){
   if(rp) rp.tab=tab;
@@ -2308,7 +2308,7 @@ function renderReplay(){
   const last=f>0?ev[f-1]:null;
   const decision=rpDecisionAt(ri,f);
 
-  $('rp-title').textContent=`${rpRoundLabel(round)} · Replay`;
+  $('rp-title').textContent=`${rpRoundLabel(round)} · 牌譜`;
   [...$('rp-rounds').children].forEach((c,i)=>{ c.classList.toggle('active',i===ri); c.setAttribute('aria-selected',i===ri); });
   if(rp.chipRound!==ri){ rp.chipRound=ri; $('rp-rounds').children[ri]?.scrollIntoView({block:'nearest',inline:'nearest'}); }
 
@@ -2316,7 +2316,7 @@ function renderReplay(){
 
   renderReplayTimeline();
   renderReplayMovePanel(st,decision,last,atEnd);
-  $('rp-pos').textContent=`Move ${f} / ${ev.length}`;
+  $('rp-pos').textContent=`${f} / ${ev.length} 手`;
 }
 
 // ── Table view ──────────────────────────────────────────────────────────────
@@ -2591,7 +2591,7 @@ function renderReplayMovePanel(st,decision,last,atEnd){
       const c=sum.counts;
       const delta=sum.delta;
       parts.push(`<div class="rp-round-sum">
-        <div class="rp-round-sum-head"><span>${escHtml(RP_OUTCOME[sum.outcome]||'Round over')}</span><span class="rp-delta ${delta>0?'pos':delta<0?'neg':''}">${delta>0?'+':''}${delta.toLocaleString()}</span></div>
+        <div class="rp-round-sum-head"><span>${escHtml(RP_OUTCOME[sum.outcome]||'局終了')}</span><span class="rp-delta ${delta>0?'pos':delta<0?'neg':''}">${delta>0?'+':''}${delta.toLocaleString()}</span></div>
         <div class="rp-chips">${['best','good','inaccuracy','mistake','blunder'].filter(k=>c[k]).map(k=>`<span class="rp-chip sev-${k}" title="${rpSevTip(k)}">${RP_SEV[k].sym} ${c[k]} ${RP_SEV[k].label}${c[k]>1&&k!=='best'&&k!=='good'?'s':''}</span>`).join('')}</div>
         ${sum.tenpaiAt?`<p class="rp-hint">Reached tenpai on your discard #${sum.tenpaiAt}.</p>`:'<p class="rp-hint">You never reached tenpai this round.</p>'}
       </div>`);
@@ -2676,7 +2676,7 @@ function toggleAchievementsModal(){
   const backdrop=$('achievements-backdrop');
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
-  $('achievements-list').textContent='Loading…';
+  $('achievements-list').textContent='読み込み中…';
   wss({type:'get_stats'});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -2703,7 +2703,7 @@ function achievementRewardText(a){
 // language as the Placements chart in My Stats for visual consistency.
 function renderAchievements(list){
   const body=$('achievements-list');
-  if(!list||!list.length){ body.innerHTML='<p>No achievements yet.</p>'; return; }
+  if(!list||!list.length){ body.innerHTML='<p>実績はありません。</p>'; return; }
   body.innerHTML=list.map(a=>{
     const pct=a.target?Math.round((a.current/a.target)*100):0;
     return `<div class="achv-item${a.earned?'':' achv-locked'}">
@@ -2794,7 +2794,7 @@ function toggleChangeUsernameModal(){
 function submitChangeUsername(){
   const currentCode=$('changeusername-current').value;
   const newName=$('changeusername-new').value.trim();
-  if(!newName){ $('changeusername-error').textContent='Username required.'; return; }
+  if(!newName){ $('changeusername-error').textContent='ユーザー名を入力してください。'; return; }
   wss({type:'change_username',currentCode,newName});
 }
 
@@ -2803,10 +2803,10 @@ function onChangeUsernameResult(m){
     $('iname').value=m.name;
     refreshProfileDisplay();
     $('changeusername-error').style.color='#8fffb0';
-    $('changeusername-error').textContent='Username updated.';
+    $('changeusername-error').textContent='ユーザー名を更新しました。';
   } else {
     $('changeusername-error').style.color='';
-    $('changeusername-error').textContent=m.error||'Failed to update username';
+    $('changeusername-error').textContent=m.error||'ユーザー名を更新できませんでした。';
   }
 }
 
@@ -2835,15 +2835,15 @@ function onChangeCodeResult(m){
     $('changecode-current').value='';
     $('changecode-new').value='';
     $('changecode-error').style.color='#8fffb0';
-    $('changecode-error').textContent='Key updated.';
+    $('changecode-error').textContent='キーを更新しました。';
   } else {
     $('changecode-error').style.color='';
-    $('changecode-error').textContent=m.error||'Failed to update key';
+    $('changecode-error').textContent=m.error||'キーを更新できませんでした。';
   }
 }
 
 // Every yaku name detectYaku() (server/mahjong.js) can ever attach to a
-// win, plus 'Dora' (a synthetic entry room.js adds alongside the real yaku
+// win, plus 'ドラ' (a synthetic entry room.js adds alongside the real yaku
 // list whenever dora count > 0 — see _endRound/_recordHandWin). Kept here
 // rather than fetched from the server since there's no shared module
 // system between server (CommonJS) and this plain browser script — if
@@ -2857,7 +2857,7 @@ const ALL_YAKU_NAMES=[
   'Iipeiko','Ryanpeiko','Haku','Hatsu','Chun','Seat Wind','Round Wind',
   'Sanshoku Doujun','Sanshoku Doukou','Ittsu','Chanta','Junchan','Toitoi',
   'San Ankou','San Kantsu','Honroutou','Chiitoitsu','Honitsu','Chinitsu',
-  'Shousangen','Haitei','Houtei','Rinshan Kaihou','Chankan','Nagashi Mangan','Dora',
+  'Shousangen','Haitei','Houtei','Rinshan Kaihou','Chankan','流し満貫','ドラ',
   'Tenhou','Chiihou','Kokushi Musou','Kokushi Juusanmen','Suu Ankou',
   'Suu Ankou Tanki','Daisangen','Shousuushii','Daisuushii','Tsuuiisou',
   'Chinroutou','Ryuuiisou','Chuuren Poutou','Junsei Chuuren','Suu Kantsu',
@@ -2979,7 +2979,7 @@ function renderStats(m){
   const yk=s?.yonma?.byMatchKind?.[currentStatsMatchKind];
   const sk=s?.sanma?.byMatchKind?.[currentStatsMatchKind];
   if(!s||((yk?.gamesPlayed||0)===0&&(sk?.gamesPlayed||0)===0)){
-    const modeLabel=currentStatsMatchKind==='quick'?'Quick Match':'Room Match';
+    const modeLabel=currentStatsMatchKind==='quick'?'クイック対戦':'ルーム対戦';
     body.innerHTML=`<p>No ${modeLabel} games recorded yet for <strong>${escHtml(m.name)}</strong>. Play a full match to start building stats.</p>`;
     return;
   }
@@ -3043,7 +3043,7 @@ function updateRankSortHeader(sortBy){
 // currentLeaderboardPeriod, so toggleLeaderboardVariant/setLeaderboardSort
 // below don't each need their own if/else for it.
 function fetchLeaderboard(){
-  $('rankings-body').textContent='Loading…';
+  $('rankings-body').textContent='読み込み中…';
   if(currentLeaderboardPeriod==='all'){
     wss({type:'get_leaderboard',variant:currentLeaderboardVariant,sortBy:currentLeaderboardSort});
   } else {
@@ -3794,7 +3794,7 @@ function openPlayerCard(labelEl){
 function openPlayerCardByName(name){
   pendingPlayerCardName=name;
   pendingPlayerCardKind='modal';
-  $('player-card-body').innerHTML=`<p class="player-card-loading">Loading…</p>`;
+  $('player-card-body').innerHTML=`<p class="player-card-loading">読み込み中…</p>`;
   $('player-card-modal').classList.add('visible');
   $('player-card-backdrop').classList.add('visible');
   wss({type:'get_player_stats',name});
@@ -3819,7 +3819,7 @@ function closePlayerCard(){
 // nameplate again toggles the popover closed instead of re-requesting.
 let inGameSeatInfo={};
 // Last-clicked nameplate element — kept so renderPlayerPopover can
-// re-measure/reposition once real content replaces the "Loading…"
+// re-measure/reposition once real content replaces the "読み込み中…"
 // placeholder (its height changes, so the initial position can go stale).
 let popoverAnchorEl=null;
 // The clicked opponent's stable profile id (from room.js's _seatInfo
@@ -3843,7 +3843,7 @@ function openPlayerCardInGame(posId,anchorEl){
   popoverFriendId=info.friendId||null;
   positionPlayerPopover(anchorEl);
   $('pp-nameplate').innerHTML='';
-  $('pp-stats').innerHTML=`<p class="player-card-loading">Loading…</p>`;
+  $('pp-stats').innerHTML=`<p class="player-card-loading">読み込み中…</p>`;
   resetPopoverAddFriend();
   pop.style.display='';
   wss({type:'get_player_stats',name:info.name});
@@ -3858,15 +3858,15 @@ function closePlayerPopover(){
   $('player-popover').style.display='none';
 }
 
-// Back to the un-armed "＋ Add Friend" state — hidden, enabled, first tap.
+// Back to the un-armed "＋ フレンド追加" state — hidden, enabled, first tap.
 function resetPopoverAddFriend(){
   popoverRequestPending=false;
   const af=$('pp-addfriend');
-  if(af){ af.style.display='none'; af.disabled=false; af.dataset.armed='0'; af.textContent='＋ Add Friend'; }
+  if(af){ af.style.display='none'; af.disabled=false; af.dataset.armed='0'; af.textContent='＋ フレンド追加'; }
 }
 
 // The popover's ＋ Add Friend button — a two-tap control, no separate
-// dialog: first tap arms it ("Tap again to confirm"), second tap sends the
+// dialog: first tap arms it ("もう一度押すと確定します"), second tap sends the
 // request and the button itself becomes the status line ("Friend request
 // sent", or whatever friend_request_result reports — see onMsg).
 function addFriendFromPopover(){
@@ -3874,12 +3874,12 @@ function addFriendFromPopover(){
   if(!btn||!popoverFriendId) return;
   if(btn.dataset.armed!=='1'){
     btn.dataset.armed='1';
-    btn.textContent='Tap again to confirm';
+    btn.textContent='もう一度押すと確定します';
     return;
   }
   btn.dataset.armed='0';
   btn.disabled=true;
-  btn.textContent='Friend request sent';
+  btn.textContent='フレンド申請を送信しました';
   popoverRequestPending=true;
   wss({type:'send_friend_request',toId:popoverFriendId});
 }
@@ -3955,7 +3955,7 @@ function renderPlayerPopover(m){
   if(af){
     const show=popoverFriendId&&myProfileId&&popoverFriendId!==myProfileId&&!friendIdSet.has(popoverFriendId);
     if(show&&!popoverRequestPending){
-      af.style.display='';af.disabled=false;af.dataset.armed='0';af.textContent='＋ Add Friend';
+      af.style.display='';af.disabled=false;af.dataset.armed='0';af.textContent='＋ フレンド追加';
     } else if(!show){
       af.style.display='none';
     }
@@ -4061,7 +4061,7 @@ function togglePasswordVisibility(id,btn){
   input.type=showing?'password':'text';
   btn.querySelector('.eye-on').style.display=showing?'':'none';
   btn.querySelector('.eye-off').style.display=showing?'none':'';
-  btn.setAttribute('aria-label',showing?'Show password':'Hide password');
+  btn.setAttribute('aria-label',showing?'パスワードを表示':'パスワードを隠す');
 }
 
 // Resets one password field back to hidden text + the closed-eye icon —
@@ -4079,7 +4079,7 @@ function resetPasswordVisibility(id){
   if(btn){
     btn.querySelector('.eye-on').style.display='';
     btn.querySelector('.eye-off').style.display='none';
-    btn.setAttribute('aria-label','Show password');
+    btn.setAttribute('aria-label','パスワードを表示');
   }
 }
 
@@ -4097,7 +4097,7 @@ function lobbyLoginBack(){
 }
 
 function showLobbyLogin(){
-  $('lobby-login-title').textContent='Log In';
+  $('lobby-login-title').textContent='ログイン';
   $('lobby-login-fields').style.display='';
   $('lobby-signup-fields').style.display='none';
   $('lobby-identifier').value=''; $('lobby-password').value='';
@@ -4108,7 +4108,7 @@ function showLobbyLogin(){
 }
 
 function showLobbySignup(){
-  $('lobby-login-title').textContent='Sign Up';
+  $('lobby-login-title').textContent='アカウント作成';
   $('lobby-login-fields').style.display='none';
   $('lobby-signup-fields').style.display='';
   $('lobby-signup-name').value='';
@@ -4121,7 +4121,7 @@ function showLobbySignup(){
 function submitLobbyLogin(){
   const identifier=$('lobby-identifier').value.trim();
   const password=$('lobby-password').value;
-  if(!identifier||!password){ $('lobby-login-error').textContent='Please fill in every field.'; return; }
+  if(!identifier||!password){ $('lobby-login-error').textContent='すべての項目を入力してください。'; return; }
   $('lobby-login-error').textContent='';
   wss({type:'login',identifier,password,remember:$('lobby-remember').checked});
 }
@@ -4136,10 +4136,10 @@ function submitLobbySignup(){
   const password=$('lobby-signup-password').value;
   const password2=$('lobby-signup-password2').value;
   const acceptedTerms=$('lobby-signup-terms').checked;
-  if(!name||!password){ $('lobby-signup-error').textContent='Please fill in every field.'; return; }
-  if(password.length<4){ $('lobby-signup-error').textContent='Password must be at least 4 characters.'; return; }
-  if(password!==password2){ $('lobby-signup-error').textContent='Passwords do not match.'; return; }
-  if(!acceptedTerms){ $('lobby-signup-error').textContent='You must agree to the Terms of Service and Privacy Policy.'; return; }
+  if(!name||!password){ $('lobby-signup-error').textContent='すべての項目を入力してください。'; return; }
+  if(password.length<4){ $('lobby-signup-error').textContent='パスワードは4文字以上で入力してください。'; return; }
+  if(password!==password2){ $('lobby-signup-error').textContent='パスワードが一致しません。'; return; }
+  if(!acceptedTerms){ $('lobby-signup-error').textContent='利用規約とプライバシーポリシーに同意してください。'; return; }
   $('lobby-signup-error').textContent='';
   wss({type:'signup',name,password});
 }
@@ -4148,7 +4148,7 @@ function submitLobbySignup(){
 // onProfileUnlocked), same as a real login, since a successful signup
 // immediately logs the new profile in.
 function onSignupResult(m){
-  if(!m.ok) $('lobby-signup-error').textContent=m.error||'Could not create account.';
+  if(!m.ok) $('lobby-signup-error').textContent=m.error||'アカウントを作成できませんでした。';
 }
 
 function toggleTermsModal(){
@@ -4222,7 +4222,7 @@ function toggleChooseProfileModal(){
   const backdrop=$('choose-profile-backdrop');
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
-  $('lobby-profile-grid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:rgba(245,237,216,.5);">Loading…</p>';
+  $('lobby-profile-grid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:rgba(245,237,216,.5);">読み込み中…</p>';
   wss({type:'list_profiles'});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -4250,7 +4250,7 @@ function forgetRememberedProfile(){
 // instead. `m.silent` marks a response to connect()'s automatic
 // 'unlock_profile_token' attempt on open (see ws.onopen below) rather than
 // a user-driven login submission — so a failure here (stale/revoked token)
-// is handled quietly instead of surfacing "Incorrect username or password"
+// is handled quietly instead of surfacing "ユーザー名またはパスワードが正しくありません。"
 // for something the player never typed.
 function onProfileUnlocked(m){
   if(m.ok){
@@ -4319,7 +4319,7 @@ function onProfileUnlocked(m){
     // card (already the default — see index.html).
     try{ localStorage.removeItem('mj-remember-name'); localStorage.removeItem('mj-remember-token'); }catch(e){}
   } else {
-    $('lobby-login-error').textContent=m.error||'Incorrect username or password';
+    $('lobby-login-error').textContent=m.error||'ユーザー名またはパスワードが正しくありません。';
   }
 }
 
@@ -4466,7 +4466,7 @@ function toggleDeleteProfileModal(){
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
   $('devdelete-error').textContent='';
   $('devdelete-error').style.color='';
-  $('dev-delete-select').innerHTML='<option>Loading…</option>';
+  $('dev-delete-select').innerHTML='<option>読み込み中…</option>';
   cancelDeleteProfile();
   wss({type:'list_profiles'});
   modal.classList.add('visible');
@@ -4503,7 +4503,7 @@ function onDevKeyResult(m){
     $('devpanel-gate').style.display='none';
     $('devpanel-content').style.display='';
   } else {
-    $('devgate-error').textContent='Incorrect developer key';
+    $('devgate-error').textContent='開発者キーが正しくありません。';
     $('dev-secret').value='';
     $('dev-secret').focus();
   }
@@ -4518,13 +4518,13 @@ function submitCreateProfile(){
 function onCreateProfileResult(m){
   if(m.ok){
     $('devpanel-error').style.color='#8fffb0';
-    $('devpanel-error').textContent='Profile created — it can now be selected from the picker.';
+    $('devpanel-error').textContent='プロフィールを作成しました。一覧から選択できます。';
     $('dev-newname').value='';
     $('dev-newcode').value='';
     wss({type:'list_profiles'}); // refresh both dropdowns with the new name
   } else {
     $('devpanel-error').style.color='';
-    $('devpanel-error').textContent=m.error||'Failed to create profile';
+    $('devpanel-error').textContent=m.error||'プロフィールを作成できませんでした。';
   }
 }
 
@@ -4544,7 +4544,7 @@ function cancelDeleteProfile(){
 
 function confirmDeleteProfile(){
   const name=$('dev-delete-select').value;
-  if(!name){ $('devdelete-error').textContent='No profile selected.'; return; }
+  if(!name){ $('devdelete-error').textContent='プロフィールを選択してください。'; return; }
   wss({type:'delete_profile',devSecret:verifiedDevSecret,name});
 }
 
@@ -4552,11 +4552,11 @@ function onDeleteProfileResult(m){
   cancelDeleteProfile();
   if(m.ok){
     $('devdelete-error').style.color='#8fffb0';
-    $('devdelete-error').textContent='Profile deleted.';
+    $('devdelete-error').textContent='プロフィールを削除しました。';
     wss({type:'list_profiles'}); // refresh both dropdowns
   } else {
     $('devdelete-error').style.color='';
-    $('devdelete-error').textContent=m.error||'Failed to delete profile';
+    $('devdelete-error').textContent=m.error||'プロフィールを削除できませんでした。';
   }
 }
 
@@ -4584,7 +4584,7 @@ function onClearAllHistoryResult(m){
     $('devclearhistory-error').textContent='Every profile\'s play history has been cleared.';
   } else {
     $('devclearhistory-error').style.color='';
-    $('devclearhistory-error').textContent=m.error||'Failed to clear play history';
+    $('devclearhistory-error').textContent=m.error||'対局履歴を消去できませんでした。';
   }
 }
 
@@ -4605,8 +4605,8 @@ function toggleFeedbackModal(){
 
 function submitFeedback(){
   const message=$('feedback-message').value.trim();
-  if(!message){ $('feedback-error').style.color=''; $('feedback-error').textContent='Please write a message.'; return; }
-  if(!ws||ws.readyState!==1){ $('feedback-error').style.color=''; $('feedback-error').textContent='Not connected — please try again in a moment.'; return; }
+  if(!message){ $('feedback-error').style.color=''; $('feedback-error').textContent='メッセージを入力してください。'; return; }
+  if(!ws||ws.readyState!==1){ $('feedback-error').style.color=''; $('feedback-error').textContent='接続されていません。時間をおいて再試行してください。'; return; }
   $('feedback-send').disabled=true;
   wss({type:'submit_feedback',category:$('feedback-category').value,message,
     version:APP_VERSION,userAgent:navigator.userAgent});
@@ -4616,11 +4616,11 @@ function onSubmitFeedbackResult(m){
   $('feedback-send').disabled=false;
   if(m.ok){
     $('feedback-error').style.color='#8fffb0';
-    $('feedback-error').textContent='Thanks — your message has been sent.';
+    $('feedback-error').textContent='メッセージを送信しました。ありがとうございます。';
     $('feedback-message').value='';
   } else {
     $('feedback-error').style.color='';
-    $('feedback-error').textContent=m.error||'Failed to send message';
+    $('feedback-error').textContent=m.error||'メッセージを送信できませんでした。';
   }
 }
 
@@ -4630,7 +4630,7 @@ function toggleFeedbackListModal(){
   const backdrop=$('feedback-list-backdrop');
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
-  $('feedback-list').innerHTML='<p>Loading…</p>';
+  $('feedback-list').innerHTML='<p>読み込み中…</p>';
   wss({type:'list_feedback',devSecret:verifiedDevSecret});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -5313,7 +5313,7 @@ function _shopItemState(owned,equipped){
   return equipped?'equipped':(owned?'owned':'buy');
 }
 function _shopPriceLabel(state,price){
-  return state==='equipped'?'Equipped':(state==='owned'?'Purchased':price+' coins');
+  return state==='equipped'?'装備中':(state==='owned'?'Purchased':price+' coins');
 }
 function renderShopIcons(){
   const list=$('shop-icon-list'); if(!list) return;
@@ -5463,21 +5463,21 @@ function renderShopPreview(){
       action.appendChild(msg);
     } else {
       const btn=document.createElement('button');
-      btn.className='bp'; btn.dataset.kj='買'; btn.textContent='Buy';
+      btn.className='bp'; btn.dataset.kj='買'; btn.textContent='購入';
       btn.onclick=()=>confirmBuyCosmetic(item.id,item.label,item.price);
       action.appendChild(btn);
     }
   } else if(state==='owned'){
     const btn=document.createElement('button');
-    btn.className='bp'; btn.dataset.kj='装'; btn.textContent='Equip';
+    btn.className='bp'; btn.dataset.kj='装'; btn.textContent='装備する';
     // Re-renders in place (rather than closing) so the successful equip is
-    // visibly confirmed — the button becomes the plain "Equipped" label
+    // visibly confirmed — the button becomes the plain "装備中" label
     // below on the very next render.
     btn.onclick=()=>{ if(isIcon) applyPlayerIcon(item.id); else if(isCall) applyCallStyle(item.id); else applyNameplateSkin(item.id); renderShopPreview(); };
     action.appendChild(btn);
   } else {
     const status=document.createElement('p');
-    status.className='shop-preview-status'; status.textContent='Equipped';
+    status.className='shop-preview-status'; status.textContent='装備中';
     action.appendChild(status);
   }
 }
@@ -5488,7 +5488,7 @@ function renderShopPreview(){
 // since a single accidental tap would otherwise charge real coins with no
 // way back.
 function confirmBuyCosmetic(itemId,label,price){
-  uiConfirm('Buy '+label+' for '+price+' coins?',()=>buyCosmetic(itemId),'Buy');
+  uiConfirm('Buy '+label+' for '+price+' coins?',()=>buyCosmetic(itemId),'購入');
 }
 
 // Sends the purchase attempt — the response (ok/error/new balance) comes
@@ -6014,7 +6014,7 @@ function csCount(el,to,ms,id){
 
 // How long the finished frame holds before the standings card, when the
 // sequence plays through on its own — long enough to read the hand, yaku
-// and payment lines. The "Tap to continue" hint's bar drains over it.
+// and payment lines. The "タップして続ける" hint's bar drains over it.
 const CS_FINAL_HOLD=8000;
 // Gap between yaku/dora rows landing, and the slower pace for a named
 // yakuman's one or two rows.
@@ -6024,7 +6024,7 @@ const csSeatName=m=>s=>s===mySeat?($('iname').value.trim()||'You'):(m.playerName
 // yakuman) is the climax rather than being upstaged by what follows it.
 const csWinnerOrder=m=>[...(m.winners||[])].sort((a,b)=>(a.han||0)-(b.han||0));
 const csIsYakuman=l=>!!l&&(l.cls==='lbl-yakuman'||l.cls==='lbl-double-yakuman');
-const CS_DORA_ROWS=new Set(['Dora','Ura Dora','Aka Dora','Kita']);
+const CS_DORA_ROWS=new Set(['ドラ','裏ドラ','赤ドラ','Kita']);
 
 // "Ron · dealt in by Aki", or the tsumo split ("3,000 / 6,000", "4,000
 // all") worked back from each payer's score change minus their honba share.
@@ -6184,8 +6184,8 @@ function csBuildReveal(m,w,o){
   const doraGroup=(lbl,tiles)=>{ if(!tiles?.length) return;
     const s=document.createElement('span'); s.textContent=lbl; dora.appendChild(s);
     for(const t of tiles) dora.appendChild(mkEl(t,'tmd',dw,dh)); };
-  doraGroup('Dora',m.dora);
-  if(w.riichi) doraGroup('Ura Dora',m.uraDora);
+  doraGroup('ドラ',m.dora);
+  if(w.riichi) doraGroup('裏ドラ',m.uraDora);
 
   // Yaku rows, then the server's itemized Dora/Ura Dora/Aka Dora/Kita rows
   // (see _buildYakuList in room.js), styled as their own group. The
@@ -6220,7 +6220,7 @@ function csBuildReveal(m,w,o){
 // done() shows the standings card. The sequence can't be skipped: the
 // layer swallows taps (so nothing reaches the table underneath) but does
 // nothing with them. Once played through it holds CS_FINAL_HOLD with a
-// "Tap to continue" button — the only thing that continues early — and
+// "タップして続ける" button — the only thing that continues early — and
 // then continues by itself. Never called after clearCutscene, which means
 // the player left the table.
 function playWinCutscene(m,done){
@@ -6235,7 +6235,7 @@ function playWinCutscene(m,done){
   runWinCutscene(m,l,id)
     .then(()=>{
       const btn=document.createElement('button'); btn.type='button'; btn.className='cs-skip';
-      btn.textContent='Tap to continue'; btn.onclick=finish;
+      btn.textContent='タップして続ける'; btn.onclick=finish;
       const bar=document.createElement('i'); bar.className='cs-hold-bar';
       bar.style.animationDuration=CS_FINAL_HOLD+'ms';
       btn.appendChild(bar); l.appendChild(btn);
@@ -6571,8 +6571,8 @@ function setVariant(v){
   $('btn-yonma').classList.toggle('active', v==='yonma');
   $('btn-sanma').classList.toggle('active', v==='sanma');
   const n=v==='sanma'?3:4;
-  $('tonpuu-sub').textContent=`TONPUU · ${n} rounds`;
-  $('hanchan-sub').textContent=`HANCHAN · ${n*2} rounds`;
+  $('tonpuu-sub').textContent=`東風戦・${n}局`;
+  $('hanchan-sub').textContent=`半荘戦・${n*2}局`;
   updateSlotCount();
   try{ localStorage.setItem('mj-variant',v); }catch(e){}
   updateMatchSummary();
@@ -6589,14 +6589,14 @@ function updateMatchSummary(){
   if(currentRoomMode!=null) return;
   const header=$('lobby-header');
   if(header){
-    const modeLabel=gameMode==='hanchan'?'半荘戦 HANCHAN':'東風戦 TONPUU';
-    const variantLabel=variant==='sanma'?'三人麻雀 SANMA':'四人麻雀 YONMA';
+    const modeLabel=gameMode==='hanchan'?'半荘戦':'東風戦';
+    const variantLabel=variant==='sanma'?'三人麻雀':'四人麻雀';
     header.textContent=`${modeLabel} · ${variantLabel}`;
   }
   const el=$('lobby-rules-summary'); if(!el) return;
-  const RULE_LABELS={akaDora:'Aka Dora',kuitanAri:'Kuitan',doubleRon:'Double Ron',nagashiMangan:'Nagashi Mangan',chonbo:'Chonbo'};
+  const RULE_LABELS={akaDora:'赤ドラ',kuitanAri:'喰いタン',doubleRon:'ダブロン',nagashiMangan:'流し満貫',chonbo:'チョンボ'};
   const onRules=Object.keys(RULE_LABELS).filter(k=>rules[k]).map(k=>RULE_LABELS[k]);
-  el.textContent=onRules.length?onRules.join(', '):'No optional rules enabled';
+  el.textContent=onRules.length?onRules.join(', '):'追加ルールなし';
 }
 
 // Waiting-room slot count follows the selected variant even before a
@@ -6631,14 +6631,14 @@ let currentRoomRules=null,currentRoomMode=null,currentRoomNumPlayers=null;
 function renderWaitingRules(){
   const header=$('lobby-header');
   if(header&&currentRoomMode!=null&&currentRoomNumPlayers!=null){
-    const modeLabel=currentRoomMode==='hanchan'?'半荘戦 HANCHAN':'東風戦 TONPUU';
-    const variantLabel=currentRoomNumPlayers===3?'三人麻雀 SANMA':'四人麻雀 YONMA';
+    const modeLabel=currentRoomMode==='hanchan'?'半荘戦':'東風戦';
+    const variantLabel=currentRoomNumPlayers===3?'三人麻雀':'四人麻雀';
     header.textContent=`${modeLabel} · ${variantLabel}`;
   }
   const el=$('lobby-rules-summary'); if(!el||!currentRoomRules) return;
-  const RULE_LABELS={akaDora:'Aka Dora',kuitanAri:'Kuitan',doubleRon:'Double Ron',nagashiMangan:'Nagashi Mangan',chonbo:'Chonbo'};
+  const RULE_LABELS={akaDora:'赤ドラ',kuitanAri:'喰いタン',doubleRon:'ダブロン',nagashiMangan:'流し満貫',chonbo:'チョンボ'};
   const onRules=Object.keys(RULE_LABELS).filter(k=>currentRoomRules[k]).map(k=>RULE_LABELS[k]);
-  el.textContent=onRules.length?onRules.join(', '):'No optional rules enabled';
+  el.textContent=onRules.length?onRules.join(', '):'追加ルールなし';
 }
 function toggleRule(name){
   rules[name]=!rules[name];
@@ -6698,7 +6698,7 @@ function toggleRoomList(){
   const backdrop=$('roomlist-backdrop');
   const open=modal.classList.contains('visible');
   if(open){ modal.classList.remove('visible'); backdrop.classList.remove('visible'); return; }
-  $('roomlist-body').textContent='Loading…';
+  $('roomlist-body').textContent='読み込み中…';
   wss({type:'list_rooms'});
   modal.classList.add('visible');
   backdrop.classList.add('visible');
@@ -6757,11 +6757,11 @@ function renderRoomList(m){
   const body=$('roomlist-body'); if(!body) return;
   const rooms=m.rooms||[];
   if(!rooms.length){ body.innerHTML='<p>No open rooms — create one above!</p>'; return; }
-  const RULE_LABELS={akaDora:'Aka Dora',kuitanAri:'Kuitan',doubleRon:'Double Ron',nagashiMangan:'Nagashi Mangan',chonbo:'Chonbo'};
+  const RULE_LABELS={akaDora:'赤ドラ',kuitanAri:'喰いタン',doubleRon:'ダブロン',nagashiMangan:'流し満貫',chonbo:'チョンボ'};
   body.innerHTML='';
   rooms.forEach(r=>{
-    const modeLabel=r.gameMode==='hanchan'?'半荘戦 HANCHAN':'東風戦 TONPUU';
-    const variantLabel=r.numPlayers===3?'三人麻雀 SANMA':'四人麻雀 YONMA';
+    const modeLabel=r.gameMode==='hanchan'?'半荘戦':'東風戦';
+    const variantLabel=r.numPlayers===3?'三人麻雀':'四人麻雀';
     const humanCount=r.seats.filter(s=>s&&!s.isBot).length;
     const host=r.seats.find(s=>s&&!s.isBot);
     const onRules=Object.keys(RULE_LABELS).filter(k=>r.rules[k]).map(k=>RULE_LABELS[k]);
@@ -6784,7 +6784,7 @@ function showWaiting(){
   $('match-settings-link').style.display='none';
   $('rankings-icon-btn').style.display='none';
   renderWaitingRules();
-  $('cdiv').textContent='Press Ready when you are set to start';
+  $('cdiv').textContent='準備ができたら「準備完了」を押してください。';
   // Room Invite — host-only (isRoomHost is set right before showWaiting()
   // is called, see 'joined' in onMsg); quick_match rooms have no host at
   // all (hostId stays null server-side), and join_room's caller is never
@@ -6811,7 +6811,7 @@ let onlineProfilesTarget='waiting';
 // in this file, and shows the ← Back control instead of just ✕.
 function openInviteModal(target){
   onlineProfilesTarget=target;
-  $('invite-list').innerHTML='Loading…';
+  $('invite-list').innerHTML='読み込み中…';
   wss({type:'get_online_profiles'});
   if(target==='create') $('rules-modal').classList.remove('visible');
   $('invite-modal-back').style.display=target==='create'?'':'none';
@@ -6923,8 +6923,8 @@ let pendingRoomInvite=null;
 
 function showRoomInvite(m){
   pendingRoomInvite=m;
-  const modeLabel=m.gameMode==='hanchan'?'Hanchan':'Tonpuu';
-  const variantLabel=m.numPlayers===3?'Sanma':'Yonma';
+  const modeLabel=m.gameMode==='hanchan'?'半荘戦':'東風戦';
+  const variantLabel=m.numPlayers===3?'三人麻雀':'四人麻雀';
   $('invite-toast-body').innerHTML=`<div class="achv-item">
       <div class="achv-label">${escHtml(m.fromName)} invited you to a game</div>
       <div class="achv-reward">${escHtml(modeLabel)} · ${escHtml(variantLabel)}</div>
@@ -7021,7 +7021,7 @@ function pressReady(){
   isReady=true;
   $('bready').classList.add('pressed');
   $('bready').disabled=true;
-  $('bready').textContent='✓ Ready';
+  $('bready').textContent='✓ 準備完了';
   wss({type:'ready'});
 }
 
@@ -7066,7 +7066,7 @@ function resetLobby(){
   $('cdiv').textContent='';
   $('bready').classList.remove('pressed');
   $('bready').disabled=false;
-  $('bready').textContent='Ready';
+  $('bready').textContent='準備完了';
   document.querySelectorAll('.slot').forEach(sl=>{sl.innerHTML='<span class="si">🀄</span>';sl.className='slot';sl.style.display='';});
   updateSlotCount();
   // Hide dora panel and reset chat badge
@@ -7401,7 +7401,7 @@ function startGame(m){
   // Play Again panel — reachable here via hostStartPlayAgain restarting
   // the SAME room straight into a fresh game_start (no lobby round-trip),
   // so it needs resetting same as the buttons above.
-  const paBtn=$('bplay-again'); if(paBtn){ paBtn.style.display='none'; paBtn.disabled=false; paBtn.textContent='Play Again'; }
+  const paBtn=$('bplay-again'); if(paBtn){ paBtn.style.display='none'; paBtn.disabled=false; paBtn.textContent='もう一度遊ぶ'; }
   const startBtn=$('bplay-again-start'); if(startBtn){ startBtn.style.display='none'; startBtn.disabled=true; }
   const paStatus=$('play-again-status'); if(paStatus) paStatus.textContent='';
   playAgainSeats=[]; lastGameOverNames=null;
@@ -7511,7 +7511,7 @@ function startGame(m){
     for(let i=0;i<numSeats;i++){
       const abs=(mySeat+i)%numSeats,id=P[i];
       const ctrEl=$(ctrIds[id]);
-      if(ctrEl&&m.scores[abs]!==undefined) ctrEl.textContent=m.scores[abs].toLocaleString('en-US');
+      if(ctrEl&&m.scores[abs]!==undefined) ctrEl.textContent=m.scores[abs].toLocaleString('ja-JP');
     }
   }
   // Show game mode in topbar
@@ -7742,7 +7742,7 @@ function renderState(m, prev){
     const abs=(mySeat+i)%numSeats,id=P[i];
     if(m.scores?.[abs]!==undefined){
       const ctrEl=$(ctrIds[id]);
-      if(ctrEl) ctrEl.textContent=m.scores[abs].toLocaleString('en-US');
+      if(ctrEl) ctrEl.textContent=m.scores[abs].toLocaleString('ja-JP');
     }
     $('np'+id).classList.toggle('active',m.turn===abs);
     if(m.riichi?.[abs]) $('rs'+id).style.display='block';
@@ -7763,7 +7763,7 @@ function renderState(m, prev){
   const mine=m.turn===mySeat,react=m.pending?.isForMe;
   const si=$('tst');
   si.className=m.turn===mySeat||react?'tb-st my':'tb-st';
-  si.textContent=($('pn'+pid(m.turn))?.textContent||'—')+"'s turn";
+  si.textContent=($('pn'+pid(m.turn))?.textContent||'—')+"の手番";
 
   // My hand — server sends mainHand (13 tiles) and drawTile separately
   const hc=$('hdb');hc.innerHTML='';
@@ -8462,13 +8462,13 @@ function drawActions(m){
     // canAttemptTsumo in room.js), so every tsumo goes through the manual
     // declare+confirm path below instead, valid or not.
     if(m.canTsumo&&!m.chonbo)
-      ab(bar,'TSUMO','btsu',()=>act({type:'tsumo'}));
+      ab(bar,'ツモ','btsu',()=>act({type:'tsumo'}));
     // LEFT: chonbo-only "attempt" declare — deliberately NOT a normal
     // one-tap button (see showDeclareConfirm), since unlike canTsumo this
     // isn't actually confirmed valid; a stray tap here can end the hand
     // and cost real points, so it needs a second, explicit confirmation.
     else if(m.canAttemptTsumo)
-      ab(bar,'⚠ Declare…','bchonbo',()=>showDeclareConfirm('tsumo'));
+      ab(bar,'⚠ 和了を申告…','bchonbo',()=>showDeclareConfirm('tsumo'));
 
     // LEFT: ANKAN — a single candidate skips straight to a one-tap plain
     // button (the player's own hand already shows which tile it is, same
@@ -8479,9 +8479,9 @@ function drawActions(m){
     // actually needed, to tell the candidates apart.
     const canAnkan=m.canAnkan||[];
     if(canAnkan.length===1){
-      ab(bar,'ANKAN','bkan',()=>act({type:'ankan',tileKey:canAnkan[0]}));
+      ab(bar,'暗槓','bkan',()=>act({type:'ankan',tileKey:canAnkan[0]}));
     } else if(canAnkan.length>1){
-      ab(bar,'ANKAN','bkan',()=>showAnkanPicker(canAnkan));
+      ab(bar,'暗槓','bkan',()=>showAnkanPicker(canAnkan));
     }
 
     // LEFT: KAKAN — must show whenever canKakan is non-empty, same as
@@ -8494,10 +8494,10 @@ function drawActions(m){
     // selection state.
     const canKakan=m.canKakan||[];
     if(canKakan.length===1){
-      ab(bar,'KAN','bkan',()=>act({type:'kakan',tileId:canKakan[0]}));
+      ab(bar,'カン','bkan',()=>act({type:'kakan',tileId:canKakan[0]}));
     } else if(canKakan.length>1){
       const tid=(selId!=null&&canKakan.includes(selId))?selId:canKakan[0];
-      ab(bar,'KAN','bkan',()=>act({type:'kakan',tileId:tid}));
+      ab(bar,'カン','bkan',()=>act({type:'kakan',tileId:tid}));
     }
 
     // LEFT: KITA (sanma only) — banks a North tile for a +1 han bonus later;
@@ -8505,7 +8505,7 @@ function drawActions(m){
     // single button covers however many copies happen to be in hand.
     const canKita=m.canKita||[];
     if(canKita.length>0)
-      ab(bar,'KITA','bkita',()=>act({type:'kita',tileId:canKita[0]}));
+      ab(bar,'抜きドラ','bkita',()=>act({type:'kita',tileId:canKita[0]}));
 
     // LEFT: RIICHI — like CHI's sequence picker, pick which tile to
     // discard when more than one keeps the hand tenpai; a single option
@@ -8515,18 +8515,18 @@ function drawActions(m){
     // hand tiles that make up a sequence.
     const canRiichi=m.canRiichi||[];
     if(canRiichi.length===1){
-      ab(bar,'RIICHI','brii',()=>{act({type:'riichi',tileId:canRiichi[0]});selId=null;});
+      ab(bar,'リーチ','brii',()=>{act({type:'riichi',tileId:canRiichi[0]});selId=null;});
     } else if(canRiichi.length>1){
-      ab(bar,'RIICHI','brii',()=>showRiichiPicker(canRiichi,m.myHand||[],m.drawTile||null));
+      ab(bar,'リーチ','brii',()=>showRiichiPicker(canRiichi,m.myHand||[],m.drawTile||null));
     }
 
     // RIGHT: DISCARD
     if(selId!=null)
-      ab(bar,'DISCARD','bdis',()=>{if(discarding)return;sendDiscardAction(selId);selId=null;});
+      ab(bar,'打牌','bdis',()=>{if(discarding)return;sendDiscardAction(selId);selId=null;});
 
     // RIGHT: KYUUSHU
     if(m.canKyuushu)
-      ab(bar,'Kyuushu Kyuuhai','bkyu',()=>act({type:'kyuushu'}));
+      ab(bar,'九種九牌','bkyu',()=>act({type:'kyuushu'}));
 
     if(bar.children.length>0) bar.classList.add('visible');
 
@@ -8538,25 +8538,25 @@ function drawActions(m){
     // same recessed/confirm-required treatment as the tsumo attempt above
     // instead of the normal one-tap RON button.
     if(opts.some(o=>o.type==='ron'&&o.valid!==false))
-      ab(bar,'RON','bron',()=>act({type:'ron'}));
+      ab(bar,'ロン','bron',()=>act({type:'ron'}));
     else if(opts.some(o=>o.type==='ron'&&o.valid===false))
-      ab(bar,'⚠ Declare…','bchonbo',()=>showDeclareConfirm('ron'));
+      ab(bar,'⚠ 和了を申告…','bchonbo',()=>showDeclareConfirm('ron'));
     if(opts.some(o=>o.type==='pon'))
-      ab(bar,'PON','bpon',()=>act({type:'pon'}));
+      ab(bar,'ポン','bpon',()=>act({type:'pon'}));
     if(opts.some(o=>o.type==='kan'))
-      ab(bar,'KAN','bkan',()=>act({type:'kan'}));
+      ab(bar,'カン','bkan',()=>act({type:'kan'}));
     if(opts.some(o=>o.type==='chi')){
       const c=opts.find(o=>o.type==='chi');
       const discTile=m.pending.discard;
       const myHand=m.myHand||[];
       if(c.sequences.length===1){
-        ab(bar,'CHI','bchi',()=>act({type:'chi',tileIds:c.sequences[0]}));
+        ab(bar,'チー','bchi',()=>act({type:'chi',tileIds:c.sequences[0]}));
       } else {
-        ab(bar,'CHI','bchi',()=>showChiPicker(c.sequences,discTile,myHand));
+        ab(bar,'チー','bchi',()=>showChiPicker(c.sequences,discTile,myHand));
       }
     }
     // RIGHT: SKIP
-    ab(bar,'SKIP','bpas',()=>act({type:'pass'}));
+    ab(bar,'スキップ','bpas',()=>act({type:'pass'}));
     if(bar.children.length>0) bar.classList.add('visible');
   }
   if(!bar.classList.contains('visible')) bar.classList.remove('visible');
@@ -8740,13 +8740,13 @@ function showDeclareConfirm(type){
   if(!declareWarningShown){
     const msg=document.createElement('div');
     msg.className='declare-picker-msg';
-    msg.textContent=`Declare ${type==='tsumo'?'Tsumo':'Ron'}? If this hand isn't actually valid, you'll pay a chonbo penalty.`;
+    msg.textContent=`${type==='tsumo'?'ツモ':'ロン'}を申告しますか？ 和了条件を満たしていない場合はチョンボになります。`;
     picker.appendChild(msg);
     declareWarningShown=true;
   }
   const confirmBtn=document.createElement('button');
   confirmBtn.className='ba bchonbo declare-picker-confirm';
-  confirmBtn.textContent=`Yes, Declare ${type==='tsumo'?'Tsumo':'Ron'}`;
+  confirmBtn.textContent=`${type==='tsumo'?'ツモ':'ロン'}を申告する`;
   confirmBtn.onclick=()=>{
     act({type});
     picker.remove();
@@ -9467,7 +9467,7 @@ function startRoundReadyCountdown(){
   const box=$('re-next'), btn=$('bround-ready'), bar=$('re-next-bar');
   if(!box||!btn) return;
   box.hidden=false; box.classList.remove('waiting');
-  btn.disabled=false; btn.textContent='Ready';
+  btn.disabled=false; btn.textContent='準備完了';
   $('ready-status').textContent='';
   if(bar){ bar.style.animation='none'; void bar.offsetWidth; bar.style.animation=''; bar.style.animationDuration=ROUND_READY_MS+'ms'; }
   roundReadyTimer=setTimeout(sendRoundReady,ROUND_READY_MS);
@@ -9483,7 +9483,7 @@ function sendRoundReady(){
   clearTimeout(roundReadyTimer);
   act({type:'round_ready'});
   const btn=$('bround-ready');
-  if(btn){ btn.disabled=true; btn.textContent='Waiting…'; }
+  if(btn){ btn.disabled=true; btn.textContent='待機中…'; }
   $('re-next')?.classList.add('waiting');
 }
 document.addEventListener('keydown',e=>{
@@ -9579,7 +9579,7 @@ function onRoundStart(m){
     for(let i=0;i<numSeats;i++){
       const abs=(mySeat+i)%numSeats,id=P[i];
       const ctrEl=$(ctrIds0[id]);
-      if(ctrEl&&m.scores[abs]!==undefined) ctrEl.textContent=m.scores[abs].toLocaleString('en-US');
+      if(ctrEl&&m.scores[abs]!==undefined) ctrEl.textContent=m.scores[abs].toLocaleString('ja-JP');
     }
   }
 
@@ -9624,7 +9624,7 @@ function onGameOver(m){
   // buttons at once (green Play Again + gold Start + red Leave Room felt
   // cluttered for what's really one decision for the host).
   const isHostRematch=isPrivateRoomGame&&isRoomHost;
-  if(paBtn){ paBtn.style.display=isHostRematch?'none':''; paBtn.disabled=false; paBtn.textContent='Play Again'; }
+  if(paBtn){ paBtn.style.display=isHostRematch?'none':''; paBtn.disabled=false; paBtn.textContent='もう一度遊ぶ'; }
   if(startBtn){ startBtn.style.display=isHostRematch?'':'none'; startBtn.disabled=true; }
   const paStatus=$('play-again-status'); if(paStatus) paStatus.textContent='';
   if(isHostRematch) wss({type:'play_again'});
@@ -9633,7 +9633,7 @@ function onGameOver(m){
   $('chat-bar').style.display='none';$('chat-panel').classList.remove('open');chatOpen=false;
   $('dora-panel').style.display='none';
   const sorted=[...((m.scores||[]).map((s,i)=>({s,i})))].sort((a,b)=>b.s-a.s);
-  $('ret').textContent=m.reason==='tobi'?'飛び - Bankruptcy':'終局 - Game Over';
+  $('ret').textContent=m.reason==='tobi'?'飛び':'終局';
   $('rehn').textContent='';$('reyl').innerHTML='';$('rewt').innerHTML='';
   // The standings card's look (see setEndStandings), headed 終局 with how
   // the game ended underneath.
@@ -9698,7 +9698,7 @@ function onPlayAgainClick(){
   if(!isPrivateRoomGame){ playAgain(); return; }
   wss({type:'play_again'});
   const btn=$('bplay-again');
-  if(btn){ btn.disabled=true; btn.textContent='Waiting for others…'; }
+  if(btn){ btn.disabled=true; btn.textContent='他のプレイヤーを待っています…'; }
 }
 
 function onPlayAgainStatus(m){
@@ -9710,7 +9710,7 @@ function onPlayAgainStatus(m){
   }
   if(playAgainSeats.includes(mySeat)){
     const btn=$('bplay-again');
-    if(btn){ btn.disabled=true; btn.textContent='Waiting for others…'; }
+    if(btn){ btn.disabled=true; btn.textContent='他のプレイヤーを待っています…'; }
   }
   if(isRoomHost){
     const startBtn=$('bplay-again-start');
@@ -9767,12 +9767,12 @@ function renderEndTiles(m,winnerIdx=currentEndWinnerIdx){
   if((m.dora||[]).length||showUra){
     const dr=document.createElement('div');dr.className='re-dora-row';
     if((m.dora||[]).length){
-      const lbl=document.createElement('span');lbl.className='re-dora-lbl';lbl.textContent='Dora';
+      const lbl=document.createElement('span');lbl.className='re-dora-lbl';lbl.textContent='ドラ';
       dr.appendChild(lbl);
       for(const t of m.dora) dr.appendChild(mkElMd(t));
     }
     if(showUra){
-      const lbl2=document.createElement('span');lbl2.className='re-dora-lbl re-ura-lbl';lbl2.textContent='Ura Dora';
+      const lbl2=document.createElement('span');lbl2.className='re-dora-lbl re-ura-lbl';lbl2.textContent='裏ドラ';
       dr.appendChild(lbl2);
       for(const t of m.uraDora) dr.appendChild(mkElMd(t));
     }
@@ -9997,10 +9997,10 @@ function onEnd(m){
   const loader=$('game-loading'); if(loader) loader.style.display='none';
   $('chat-bar').style.display='none';$('chat-panel').classList.remove('open');chatOpen=false;
   $('dora-panel').style.display='none';
-  const reasonLabels={draw:'流局 - Exhaustive Draw',suukaikan:'四開槓 - Suukaikan',nagashi:'流し満貫 - Mangan at Draw',kyuushu:'九種九牌 - Kyuushu Kyuuhai',chonbo:'チョンボ - Chonbo'};
+  const reasonLabels={draw:'流局',suukaikan:'四開槓',nagashi:'流し満貫',kyuushu:'九種九牌',chonbo:'チョンボ'};
   // A win's own title (ツモ/ロン) was the cutscene's opening; the card that
   // follows it is just the standings.
-  $('ret').textContent=(m.reason==='tsumo'||m.reason==='ron')?'順位 - Standings':(reasonLabels[m.reason]||'Round Over');
+  $('ret').textContent=(m.reason==='tsumo'||m.reason==='ron')?'順位':(reasonLabels[m.reason]||'局終了');
   if(m.reason==='tsumo'||m.reason==='ron'){
     if(m.reason==='ron') playSfx('sfx-ron', m.winner);
     if(m.reason==='tsumo') playSfx('sfx-tsumo', m.winner);

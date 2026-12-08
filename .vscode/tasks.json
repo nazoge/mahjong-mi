@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "雀心を起動",
+			"type": "shell",
+			"command": "$env:PORT = '3001'; npm.cmd",
+			"args": [
+				"start"
+			],
+			"isBackground": true
+		}
+	]
+}

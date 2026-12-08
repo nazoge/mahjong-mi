@@ -1,7 +1,8 @@
 {
   "id": "/",
+  "lang": "ja",
   "name": "雀心 - Janshin",
-  "short_name": "Janshin",
+  "short_name": "雀心",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

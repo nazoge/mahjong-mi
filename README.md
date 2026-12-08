@@ -4,6 +4,8 @@ A riichi mahjong web game for quick, casual matches against AI opponents. Built 
 
 ## Features
 
+The main game interface uses Japanese, with no language switcher. Some explanatory text and release notes remain in English.
+
 - Full riichi mahjong rule set: all standard yaku and yakuman, dora/ura dora/aka dora, fu/han scoring, furiten, ippatsu, chankan, rinshan, kan (ankan/minkan/kakan), nagashi mangan, tenpai payments, honba/riichi-stick carryover
 - Tōnpūsen (東風戦, 4-round) and Hanchan (半荘戦, 8-round) game modes
 - Play with 1-4 humans; empty seats are filled by AI bots
