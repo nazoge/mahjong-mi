@@ -50,6 +50,26 @@ docker compose -f compose.yaml -f compose.sqlite.yaml up --build -d
 
 [http://localhost:3004](http://localhost:3004) でログインすると、行の閲覧・追加・編集・削除や SQL の実行ができます。ゲームは引き続きポート 3002 です。エディターはこの PC のみに公開されます。直接編集はゲーム側の入力チェックを通らないため、バックアップを取ってから作業してください。
 
+#### デプロイ先で外部から接続する
+
+まず、クラウド側のファイアウォールや Docker の公開ポートに適用されるルールで、TCP 3004 を管理端末の IP アドレスだけに許可します。Linux では Docker が UFW の通常の受信ルールを経由しない場合があるため、許可していない端末から接続できないことを確認してください。
+
+ゲームを起動したときと同じ Compose プロジェクトで、[example.env](./example.env) を `.env` にコピーして、次のように変更します。すでに `.env` がある場合は、必要な項目だけ追加・変更してください。パスワードは実際の強い値に置き換え、`.env` はコミットせず、Linux では `chmod 600 .env` でアクセスを制限します。
+
+```dotenv
+SQLITE_WEB_BIND_IP=0.0.0.0
+SQLITE_WEB_PORT=3004
+SQLITE_WEB_PASSWORD='REPLACE_WITH_A_LONG_RANDOM_PASSWORD'
+```
+
+`0.0.0.0` は全 IPv4 インターフェースで待ち受けます。管理用インターフェースがある場合は、その IP アドレスを指定してください。`SQLITE_WEB_BIND_IP` を省略すると従来どおりローカルからのみ接続できます。
+
+```bash
+docker compose -f compose.yaml -f compose.sqlite.yaml up -d sqlite-web
+```
+
+VPN 経由なら `http://サーバーのVPNアドレス:3004` を開き、設定したパスワードでログインします。インターネット経由では、ファイアウォールだけでは通信が暗号化されないため、HTTPS リバースプロキシを使い、エディターのポートにはプロキシからだけ接続できるようにしてください。パスワードを変更したら、同じ起動コマンドを再実行します。
+
 ゲームを残してエディターだけ停止する場合は、同じパスワード設定で `docker compose -f compose.yaml -f compose.sqlite.yaml stop sqlite-web` を実行します。
 
 ## 牌の表面テクスチャ
