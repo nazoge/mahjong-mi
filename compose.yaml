@@ -6,6 +6,11 @@ services:
       - "127.0.0.1:${JANSHIN_PORT:-3002}:3000"
     volumes:
       - janshin-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   janshin-data:

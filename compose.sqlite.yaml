@@ -1,0 +1,14 @@
+services:
+  sqlite-web:
+    image: ghcr.io/coleifer/sqlite-web:latest
+    init: true
+    depends_on:
+      janshin:
+        condition: service_healthy
+    environment:
+      SQLITE_WEB_PASSWORD: "${SQLITE_WEB_PASSWORD:?Set SQLITE_WEB_PASSWORD before starting the editor}"
+    command: ["--password", "--foreign-keys", "janshin.db"]
+    ports:
+      - "127.0.0.1:${SQLITE_WEB_PORT:-3004}:8080"
+    volumes:
+      - janshin-data:/data

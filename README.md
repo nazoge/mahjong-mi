@@ -37,6 +37,21 @@ docker compose up --build -d
 
 停止は `docker compose down` です。対局履歴とプロフィールは Docker ボリュームに保存され、通常の停止や再ビルドでは消えません。初回は空のデータベースで起動し、ローカルの既存データは自動移行されません。`docker compose down -v` はボリュームを削除するため、データを残す場合は使わないでください。
 
+### SQLite をブラウザーで編集
+
+管理作業が必要なときだけ、ゲームと同じ SQLite データベースを [sqlite-web](https://github.com/coleifer/sqlite-web) で開けます。PowerShell で管理用パスワードを入力して起動してください。
+
+```powershell
+$env:SQLITE_WEB_PASSWORD = Read-Host 'SQLite Web password' -MaskInput
+docker compose -f compose.yaml -f compose.sqlite.yaml up --build -d
+```
+
+`-MaskInput` は PowerShell 7.2 以降で使えます。それ以外では、Git に含めない `.env` に `SQLITE_WEB_PASSWORD` を設定してください。
+
+[http://localhost:3004](http://localhost:3004) でログインすると、行の閲覧・追加・編集・削除や SQL の実行ができます。ゲームは引き続きポート 3002 です。エディターはこの PC のみに公開されます。直接編集はゲーム側の入力チェックを通らないため、バックアップを取ってから作業してください。
+
+ゲームを残してエディターだけ停止する場合は、同じパスワード設定で `docker compose -f compose.yaml -f compose.sqlite.yaml stop sqlite-web` を実行します。
+
 ## 牌の表面テクスチャ
 
 [public/tile-face.svg](public/tile-face.svg) を自作または利用許諾のある画像で差し替え、そのファイルを含めて配信すると、全プレイヤーに反映されます。初期画像は透明で、従来の牌の色をそのまま表示します。PNG や WebP を使う場合は、画像を `public` に置き、[public/style.css](public/style.css) の `url('./tile-face.svg')` を実際のファイル名に変更してください。
