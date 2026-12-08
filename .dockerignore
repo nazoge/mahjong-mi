@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!public/
+!public/**
+!server/
+!server/**
+server/data/
+server/**/*.test.js
+**/.env*
+public/tile-preview.html

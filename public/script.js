@@ -7,7 +7,10 @@ function tsvg(t,w,h){
   const s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
   const e='</svg>';
   const red=!!t.red;
-  if(t.s==='m') return s+svgMan(t.v,w,h,red)+e;
+  if(t.s==='m'){
+    const file=t.v===5&&red?'Man5-Dora.png':`Man${t.v}.png`;
+    return s+`<image href="/texture/${file}" width="${w}" height="${h}"/>`+e;
+  }
   if(t.s==='p') return s+svgPin(t.v,w,h,red)+e;
   if(t.s==='s') return s+svgSou(t.v,w,h,red)+e;
   if(t.s==='z') return s+svgHon(t.v,w,h)+e;

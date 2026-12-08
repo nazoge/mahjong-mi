@@ -1,0 +1,11 @@
+services:
+  janshin:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${JANSHIN_PORT:-3002}:3000"
+    volumes:
+      - janshin-data:/app/data
+
+volumes:
+  janshin-data:

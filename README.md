@@ -14,7 +14,7 @@ The main game interface uses Japanese, with no language switcher. Some explanato
 
 ## Quick start
 
-Requires Node.js 18+.
+Requires Node.js 24+ for local startup without Docker.
 
 ```bash
 npm install
@@ -24,6 +24,26 @@ npm test     # run the full test suite (node:test)
 ```
 
 Open `http://localhost:3000` in a browser (or several tabs/devices, for a real multiplayer match) and click **Find Match**.
+
+## Docker で起動
+
+Docker Desktop を起動し、リポジトリのルートで実行します。
+
+```powershell
+docker compose up --build -d
+```
+
+[http://localhost:3002](http://localhost:3002) を開きます。ポートを変更する場合は、起動前に PowerShell で `$env:JANSHIN_PORT = '3003'` のように指定してください。デフォルトでは、このPCからのみ接続できます。
+
+停止は `docker compose down` です。対局履歴とプロフィールは Docker ボリュームに保存され、通常の停止や再ビルドでは消えません。初回は空のデータベースで起動し、ローカルの既存データは自動移行されません。`docker compose down -v` はボリュームを削除するため、データを残す場合は使わないでください。
+
+## 牌の表面テクスチャ
+
+[public/tile-face.svg](public/tile-face.svg) を自作または利用許諾のある画像で差し替え、そのファイルを含めて配信すると、全プレイヤーに反映されます。初期画像は透明で、従来の牌の色をそのまま表示します。PNG や WebP を使う場合は、画像を `public` に置き、[public/style.css](public/style.css) の `url('./tile-face.svg')` を実際のファイル名に変更してください。
+
+画像は中央を基準に牌の表面を覆います。縦長（幅:高さが約 5:7）で、牌の絵柄が読みやすい淡い画像がおすすめです。牌の文字・模様や伏せ牌の裏面は変わりません。ローカルで差し替えを確認するには `Ctrl+F5` で再読み込みしてください。
+
+萬子の絵柄は [public/texture](public/texture) の `Man1.png`〜`Man9.png` を使用します。赤五萬は `Man5-Dora.png` です。絵柄を変更する場合は同じファイル名で差し替えてください。筒子・索子・字牌の絵柄は従来のSVG描画です。
 
 ## Project structure
 

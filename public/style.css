@@ -799,9 +799,13 @@ body{background:#060c07;color:var(--cream);font-family:'Noto Sans JP',sans-serif
    This makes everything scale to fit any screen. */
 .tile{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:default;flex-shrink:0;overflow:hidden;pointer-events:none;}
 
+.tlg,.tmd,.tdora,.rp-t{
+  background:url('./tile-face.svg') center / cover no-repeat,
+    linear-gradient(170deg,#fffdf4,#f8edd8);
+}
+
 .tlg{
   width:var(--tlg-w,40px);height:var(--tlg-h,56px);border-radius:0.4vmin;
-  background:linear-gradient(170deg,#fffdf4,#f8edd8);
   border:0.1vmin solid #c8a84a;border-bottom:0.2vmin solid #7a5c10;
   transition:transform .12s ease,box-shadow .12s ease;}
 .tlg.play{cursor:pointer;pointer-events:auto;}
@@ -816,7 +820,6 @@ body{background:#060c07;color:var(--cream);font-family:'Noto Sans JP',sans-serif
 
 .tmd{
   width:var(--tmd-w,26px);height:var(--tmd-h,36px);border-radius:0.3vmin;
-  background:linear-gradient(170deg,#fffdf4,#f8edd8);
   border:0.1vmin solid #c8a84a;border-bottom:0.2vmin solid #7a5c10;
   display:inline-flex;align-items:center;justify-content:center;}
 /* Opponent concealed hand — a tile seen from above: the pale top face fills
@@ -845,7 +848,7 @@ body{background:#060c07;color:var(--cream);font-family:'Noto Sans JP',sans-serif
    each row 180deg so the top face points outward toward its owner. */
 #hdl,#hdt{transform:rotate(180deg);}
 .tdora{width:var(--tlg-w,46px);height:var(--tlg-h,64px);border-radius:0.4vmin;
-  background:linear-gradient(170deg,#fffdf4,#f8edd8);border:0.1vmin solid #c8a84a;border-bottom:0.3vmin solid #7a5c10;
+  border:0.1vmin solid #c8a84a;border-bottom:0.3vmin solid #7a5c10;
   display:inline-flex;align-items:center;justify-content:center;}
 
 /* Hand layout */
@@ -3951,7 +3954,7 @@ body{background:#060c07;color:var(--cream);font-family:'Noto Sans JP',sans-serif
    rather than borders so the SVG keeps its exact size and the You/Best
    labels (::after) can sit outside the box unclipped. */
 .rp-t{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:2px;
-  background:linear-gradient(170deg,#fffdf4,#f8edd8);box-shadow:inset 0 0 0 1px #c8a84a,inset 0 -2px 0 #7a5c10;}
+  box-shadow:inset 0 0 0 1px #c8a84a,inset 0 -2px 0 #7a5c10;}
 .rp-t svg{display:block;}
 /* The player's own hand at a discard decision: their tile (red) vs the
    recommended one (green), each with a small label above it. */
