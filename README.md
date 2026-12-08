@@ -1,132 +1,94 @@
 # 雀心 Janshin
 
-A riichi mahjong web game for quick, casual matches against AI opponents. Built as a lightweight Node.js + WebSocket server with a dependency-free vanilla-JS frontend (tiles are rendered as inline SVG — no image assets, no build step).
+ブラウザーで遊べるリーチ麻雀ゲームです。AIとの対局に加え、クイック対戦やルーム対戦を楽しめます。主要な画面は日本語で、一部の説明と更新履歴は英語です。
 
-## Features
-
-The main game interface uses Japanese, with no language switcher. Some explanatory text and release notes remain in English.
-
-- Full riichi mahjong rule set: all standard yaku and yakuman, dora/ura dora/aka dora, fu/han scoring, furiten, ippatsu, chankan, rinshan, kan (ankan/minkan/kakan), nagashi mangan, tenpai payments, honba/riichi-stick carryover
-- Tōnpūsen (東風戦, 4-round) and Hanchan (半荘戦, 8-round) game modes
-- Play with 1-4 humans; empty seats are filled by AI bots
-- Voice lines, sound effects, and background music with per-track volume controls and selectable voice themes
-- Round-end and game-end results panels, in-game chat
-
-## Quick start
-
-Requires Node.js 24+ for local startup without Docker.
-
-```bash
-npm install
-npm start    # production server on http://localhost:3000
-npm run dev  # same, with nodemon auto-restart
-npm test     # run the full test suite (node:test)
-```
-
-Open `http://localhost:3000` in a browser (or several tabs/devices, for a real multiplayer match) and click **Find Match**.
+- 四人麻雀・三人麻雀、東風戦・半荘戦に対応
+- 赤ドラ、喰いタン、ダブロンなどのルールを設定可能
+- 対局履歴、牌譜、打牌レビュー、戦績、ランキング
+- フレンド、対局への招待、対局中のチャット
 
 ## Docker で起動
 
-Docker Desktop を起動し、リポジトリのルートで実行します。
+Docker Compose が使える環境で、リポジトリのルートから実行します。Windows では先に Docker Desktop を起動してください。
 
 ```powershell
 docker compose up --build -d
 ```
 
-[http://localhost:3002](http://localhost:3002) を開きます。ポートを変更する場合は、起動前に PowerShell で `$env:JANSHIN_PORT = '3003'` のように指定してください。デフォルトでは、このPCからのみ接続できます。
+[http://localhost:3002](http://localhost:3002) を開き、「開始」から対戦方法を選びます。[compose.yaml](./compose.yaml) はゲームをホストの全 IPv4 インターフェース（`0.0.0.0`）で公開します。別の端末から直接接続する場合は、ホストやクラウドのファイアウォールでゲーム用 TCP ポート（既定は `3002`）を許可し、`http://サーバーのIP:3002` を開きます。インターネット公開では、WebSocket に対応した HTTPS リバースプロキシを使い、ゲーム用ポートへの直接アクセスを制限してください。SQLite Web の公開範囲は別設定です。
 
-停止は `docker compose down` です。対局履歴とプロフィールは Docker ボリュームに保存され、通常の停止や再ビルドでは消えません。初回は空のデータベースで起動し、ローカルの既存データは自動移行されません。`docker compose down -v` はボリュームを削除するため、データを残す場合は使わないでください。
+停止するには `docker compose down` を実行します。プロフィールや対局履歴は名前付きボリューム `janshin-data` に保存され、再ビルドや通常の停止では消えません。Docker を使わずに作成した既存のデータは自動移行されません。データを残す場合は `down -v` を使わないでください。
 
-### SQLite をブラウザーで編集
+## SQLite をブラウザーで管理
 
-管理作業が必要なときだけ、ゲームと同じ SQLite データベースを [sqlite-web](https://github.com/coleifer/sqlite-web) で開けます。PowerShell で管理用パスワードを入力して起動してください。
+[sqlite-web](https://github.com/coleifer/sqlite-web) は必要なときだけ起動します。ゲームと同じ SQLite データベースを開き、行の閲覧・編集や SQL の実行ができます。データを直接編集する前にバックアップしてください。
+
+1. [example.env](./example.env) を `.env` にコピーします。既存の `.env` がある場合は、上書きせず必要な項目だけ追加してください。
+2. `SQLITE_WEB_PASSWORD` に長くランダムなパスワードを設定します。`.env` は Git に含めず、Linux では `chmod 600 .env` でアクセスを制限してください。
+3. ゲームを起動したときと同じ Compose プロジェクトで、次を実行します。
 
 ```powershell
-$env:SQLITE_WEB_PASSWORD = Read-Host 'SQLite Web password' -MaskInput
-docker compose -f compose.yaml -f compose.sqlite.yaml up --build -d
+docker compose -f compose.yaml -f compose.sqlite.yaml up --build -d sqlite-web
 ```
 
-`-MaskInput` は PowerShell 7.2 以降で使えます。それ以外では、Git に含めない `.env` に `SQLITE_WEB_PASSWORD` を設定してください。
+[http://localhost:3004](http://localhost:3004) を開き、設定したパスワードでログインします。パスワードを変更したら、同じ起動コマンドを再実行します。エディターだけ停止するには、同じ設定で次を実行します。
 
-[http://localhost:3004](http://localhost:3004) でログインすると、行の閲覧・追加・編集・削除や SQL の実行ができます。ゲームは引き続きポート 3002 です。エディターはこの PC のみに公開されます。直接編集はゲーム側の入力チェックを通らないため、バックアップを取ってから作業してください。
-
-#### デプロイ先で外部から接続する
-
-まず、クラウド側のファイアウォールや Docker の公開ポートに適用されるルールで、TCP 3004 を管理端末の IP アドレスだけに許可します。Linux では Docker が UFW の通常の受信ルールを経由しない場合があるため、許可していない端末から接続できないことを確認してください。
-
-ゲームを起動したときと同じ Compose プロジェクトで、[example.env](./example.env) を `.env` にコピーして、次のように変更します。すでに `.env` がある場合は、必要な項目だけ追加・変更してください。パスワードは実際の強い値に置き換え、`.env` はコミットせず、Linux では `chmod 600 .env` でアクセスを制限します。
-
-```dotenv
-SQLITE_WEB_BIND_IP=0.0.0.0
-SQLITE_WEB_PORT=3004
-SQLITE_WEB_PASSWORD='REPLACE_WITH_A_LONG_RANDOM_PASSWORD'
+```powershell
+docker compose -f compose.yaml -f compose.sqlite.yaml stop sqlite-web
 ```
 
-`0.0.0.0` は全 IPv4 インターフェースで待ち受けます。管理用インターフェースがある場合は、その IP アドレスを指定してください。`SQLITE_WEB_BIND_IP` を省略すると従来どおりローカルからのみ接続できます。
+### 設定項目
 
-```bash
-docker compose -f compose.yaml -f compose.sqlite.yaml up -d sqlite-web
+| `.env` の項目 | 既定値 | 用途 |
+| --- | --- | --- |
+| `JANSHIN_PORT` | `3002` | ホスト側のゲーム用ポート |
+| `SQLITE_WEB_PORT` | `3004` | ホスト側のエディター用ポート |
+| `SQLITE_WEB_BIND_IP` | `127.0.0.1` | エディターの待ち受け IP |
+| `SQLITE_WEB_PASSWORD` | なし | エディターの起動に必須 |
+
+### デプロイ先のエディターに接続する
+
+- **SSH または同じホスト上の HTTPS プロキシ経由**：`SQLITE_WEB_BIND_IP` は `127.0.0.1` のままにし、エディターのポートは外部に開けません。SSH の場合は手元で `ssh -N -L 127.0.0.1:3004:127.0.0.1:3004 user@server` を実行し、手元の `localhost:3004` を開きます。
+- **VPN 経由で直接接続**：先にファイアウォールでエディターの TCP ポートを管理端末の IP にだけ許可し、`.env` の `SQLITE_WEB_BIND_IP` をサーバーの VPN 側 IP に変更して起動します。`0.0.0.0` を指定すると全 IPv4 インターフェースで待ち受けます。Docker が UFW の通常の受信ルールを経由しない場合があるため、許可外の端末から接続できないことも確認してください。
+
+インターネット経由では、パスワードを平文で送らないよう HTTPS を使ってください。ファイアウォールで接続元を制限しても、通信は暗号化されません。
+
+## Docker を使わずに起動・開発する
+
+Node.js 24 以上が必要です。フロントエンドのビルドは不要です。
+
+```powershell
+npm.cmd ci
+npm.cmd start
 ```
 
-VPN 経由なら `http://サーバーのVPNアドレス:3004` を開き、設定したパスワードでログインします。インターネット経由では、ファイアウォールだけでは通信が暗号化されないため、HTTPS リバースプロキシを使い、エディターのポートにはプロキシからだけ接続できるようにしてください。パスワードを変更したら、同じ起動コマンドを再実行します。
+[http://localhost:3000](http://localhost:3000) を開きます。アプリは環境変数 `PORT` でポート、`DATA_DIR` で SQLite の保存先を変更できます。保存先の既定値は `server/data` です。
 
-ゲームを残してエディターだけ停止する場合は、同じパスワード設定で `docker compose -f compose.yaml -f compose.sqlite.yaml stop sqlite-web` を実行します。
-
-## 牌の表面テクスチャ
-
-[public/tile-face.svg](public/tile-face.svg) を自作または利用許諾のある画像で差し替え、そのファイルを含めて配信すると、全プレイヤーに反映されます。初期画像は透明で、従来の牌の色をそのまま表示します。PNG や WebP を使う場合は、画像を `public` に置き、[public/style.css](public/style.css) の `url('./tile-face.svg')` を実際のファイル名に変更してください。
-
-画像は中央を基準に牌の表面を覆います。縦長（幅:高さが約 5:7）で、牌の絵柄が読みやすい淡い画像がおすすめです。牌の文字・模様や伏せ牌の裏面は変わりません。ローカルで差し替えを確認するには `Ctrl+F5` で再読み込みしてください。
-
-萬子の絵柄は [public/texture](public/texture) の `Man1.png`〜`Man9.png` を使用します。赤五萬は `Man5-Dora.png` です。絵柄を変更する場合は同じファイル名で差し替えてください。筒子・索子・字牌の絵柄は従来のSVG描画です。
-
-## Project structure
-
-```
-server/
-  index.js        WebSocket server + matchmaking (one shared "waiting room" per game mode)
-  room.js         Game state machine: turns, calls, scoring, round/game lifecycle
-  mahjong.js      Pure game logic: tile decomposition, win checking, yaku/fu/scoring
-  bot.js          Simple heuristic AI for empty seats
-  *.test.js       node:test suites, one per module (mahjong, room, bot, stats, …)
-public/
-  index.html      All screens (lobby, table, results) in one page
-  script.js       Client state, WebSocket handling, rendering, SVG tile art
-  style.css       Styling
-  release-notes.js What's New entries; the newest published one is the game's version
-  audio/          Music, sound effects, and per-theme voice lines
-scripts/
-  release-notes.js Drafts and publishes entries in public/release-notes.js (npm run release-notes)
-  sync-version.js Keeps package.json's version in sync with the newest release note
+```powershell
+npm.cmd test
+npm.cmd run test:coverage
 ```
 
-There is no build step — `public/` is served as static files directly.
+テストは `node:test` を使用します。カバレッジコマンドは行カバレッジが 80% 未満だと失敗します。Railway 向けの起動設定は [railway.json](./railway.json) と [Procfile](./Procfile) にあります。
 
-## Architecture notes
+## 牌の見た目を変更する
 
-- **Server owns all game state.** `room.js` is the single source of truth; the client only ever renders whatever `game_state` it's sent and never computes legality itself.
-- **`mahjong.js` is pure and stateless.** It has no notion of turn order, sockets, or players — just "given these tiles, is this a win / what yaku / how many points."
-- Each client gets its own filtered `game_state` broadcast (own hand visible, opponents' hands sent as bare counts) — see `_sendState` in `room.js`.
+- **表面の素材**：透明な初期画像 [tile-face.svg](./public/tile-face.svg) を差し替えます。PNG や WebP を使うなら `public` に置き、[style.css](./public/style.css) の `url('./tile-face.svg')` をそのファイル名に変更します。目安は幅と高さの比が 5:7 の淡い画像です。伏せ牌の裏面には適用されません。
+- **萬子の絵柄**：[public/texture](./public/texture) の `Man1.png`〜`Man9.png`、赤五萬の `Man5-Dora.png` を同名で差し替えます。筒子・索子・字牌は SVG 描画です。
 
-## Testing
+Docker では画像を変更したあとにイメージを再ビルドしてください。ブラウザーで古い画像が残る場合は `Ctrl+F5` で再読み込みします。
 
-Tests use Node's built-in test runner (`node:test` + `assert`), so there are no test dependencies. Every `server/*.test.js` file is picked up automatically.
+## 主なファイル
 
-```bash
-npm test                # run every suite once
-npm run test:watch      # re-run on file changes
-npm run test:coverage   # run with a coverage report; fails below 80% line coverage
-node --test --test-name-pattern="Pinfu" server/mahjong.test.js   # run matching tests only
-```
+| ファイル・ディレクトリ | 役割 |
+| --- | --- |
+| [server/index.js](./server/index.js) | HTTP 配信、WebSocket、マッチング |
+| [server/room.js](./server/room.js) | 対局の進行とプレイヤー別の状態配信 |
+| [server/mahjong.js](./server/mahjong.js) | 役・和了・点数の判定 |
+| [server/db.js](./server/db.js) | SQLite の初期化と永続化 |
+| [public](./public) | 画面、クライアント処理、音声、画像 |
+| [public/release-notes.js](./public/release-notes.js) | 更新履歴と公開バージョン |
 
-The suites cover yaku/fu/dora detection (`mahjong.test.js`), payments and round flow on the real `Room` class (`room.test.js`), bot decisions, achievements, stats, economy, friends and history. Tests that touch persistence point `DATA_DIR` at a fresh temp directory, so they never read or write the real database.
+## ライセンス
 
-**CI:** `.github/workflows/ci.yml` runs `npm ci`, `npm audit --audit-level=high` and `npm run test:coverage` on every push to `master`/`test` and on every pull request.
-
-## Deployment
-
-Configured for [Railway](https://railway.app) (`railway.json`, `Procfile`) — deploys via Nixpacks and runs `npm start`. `PORT` is read from the environment, defaulting to 3000.
-
-## License
-
-MIT — see `package.json`.
+MIT（[package.json](./package.json)）
